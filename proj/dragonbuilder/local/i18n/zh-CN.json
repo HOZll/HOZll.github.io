@@ -2,7 +2,7 @@
   "meta": {
     "code": "zh-CN",
     "name": "中文",
-    "title": "Dragon Builder 离线版"
+    "title": "Dragon Builder"
   },
   "text": {
     "--- Offbrand Fan Dragons ----": "—— 同人龙预设 ——",
@@ -457,7 +457,6 @@
     "No extra part": "无额外部件",
     "Canvas background": "画布背景",
     "Transparent background": "透明底",
-    "OFFLINE": "离线版",
     "Language": "语言",
     "Theme: Auto": "主题:跟随系统",
     "Theme: Light": "主题:浅色",
@@ -503,7 +502,7 @@
     "Jungle Amphipthere": "丛林双栖蛇龙",
     "Lateral fin": "侧鳍",
     "Leathery": "皮革质感",
-    "Lily the Longwing": "长翼莉莉",
+    "Lily the Longwing": "莉莉（战龙无畏）",
     "Lionfish quills": "狮子鱼刺",
     "Loincloth": "缠腰布",
     "Long hooked": "长钩角",
@@ -521,7 +520,7 @@
     "Shoulder skullspots": "肩部骷髅斑",
     "Side parted hair": "侧分发型",
     "Side plates": "侧甲",
-    "Sisu": "希苏",
+    "Sisu": "希苏（寻龙传说）",
     "Skullface": "骷髅脸",
     "Smooth": "光滑",
     "Spiked black belts": "黑色铆钉皮带",
@@ -531,7 +530,7 @@
     "Swamp Knucker": "沼泽水龙",
     "Tail accessory 1 (above tail decor):": "尾部饰品 1(尾饰上方):",
     "Tail accessory 2 (below tail decor):": "尾部饰品 2(尾饰下方):",
-    "Temeraire": "泰米艾尔",
+    "Temeraire": "泰米艾尔（战龙无畏）",
     "Thick mane": "厚鬃",
     "Thin mane": "薄鬃",
     "Torso accessory 1 (behind foreleg):": "躯干饰品 1(前腿后):",
