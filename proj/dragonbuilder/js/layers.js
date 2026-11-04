@@ -42,7 +42,6 @@ leghindrearmarking: {
   recolor: true,
   optional: true,
   z: "behindFrontWing",
-  order: 2
 },
 
   leghindrearflesh: {
@@ -59,7 +58,6 @@ leghindrearmarking: {
   recolor: true,
   optional: true,
   z: "behindFrontWing",
-  order: 3
   },  
 
 leghindrearmarking2: { 
@@ -81,7 +79,6 @@ leghindrearmarking2: {
   recolor: true,
   optional: true,
   z: "behindFrontWing",
-  order: 4
 },
 
   leghindrearbone: {
@@ -98,7 +95,6 @@ leghindrearmarking2: {
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 5
   },  
 
 leghindrearlineart: {
@@ -114,9 +110,129 @@ leghindrearlineart: {
   recolor: false,
   optional: true,
   z: "behindFrontWing",
-  order: 6
 },
 
+  leghindreardeccolor: {
+    layerName: "leghindreardeccolor",
+    styleInput: "hindlegdecStyle",
+    colorInput: "hindlegdecColor",
+  assetPath: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const decStyle = inputs.hindlegdecStyle?.value;
+    if (!legStyle || legStyle === "none") return null;
+    if (!decStyle || decStyle === "none") return null;
+    return `/proj/dragonbuilder/legdecor/hind_${legStyle}_rear_${decStyle}_color.png`;
+  },
+    cacheKey: (inputs) => {
+      const legStyle = inputs.hindlegStyleSelect?.value;
+      const decStyle = inputs.hindlegdecStyle?.value;
+      return `leghindreardeccolor_${legStyle}_${decStyle}`;
+    },
+    recolor: true,
+    optional: true,
+    z: "behindFrontWing"
+  },
+
+  leghindreardeclineart: {
+    layerName: "leghindreardeclineart",
+    styleInput: "hindlegdecStyle",
+  assetPath: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const decStyle = inputs.hindlegdecStyle?.value;
+    if (!legStyle || legStyle === "none") return null;
+    if (!decStyle || decStyle === "none") return null;
+    return `/proj/dragonbuilder/legdecor/hind_${legStyle}_rear_${decStyle}_lines.png`;
+  },
+    cacheKey: (inputs) => {
+      const legStyle = inputs.hindlegStyleSelect?.value;
+      const decStyle = inputs.hindlegdecStyle?.value;
+      return `leghindreardeclineart_${legStyle}_${decStyle}`;
+    },
+    recolor: false,
+    optional: true,
+    z: "behindFrontWing"
+  },  
+
+  leghindreardeccolor2: {
+    layerName: "leghindreardeccolor2",
+    styleInput: "hindlegdecStyle2",
+    colorInput: "hindlegdecColor2",
+  assetPath: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const decStyle = inputs.hindlegdecStyle2?.value;
+    if (!legStyle || legStyle === "none") return null;
+    if (!decStyle || decStyle === "none") return null;
+    return `/proj/dragonbuilder/legdecor/hind_${legStyle}_rear_${decStyle}_color.png`;
+  },
+    cacheKey: (inputs) => {
+      const legStyle = inputs.hindlegStyleSelect?.value;
+      const decStyle = inputs.hindlegdecStyle2?.value;
+      return `leghindreardeccolor2_${legStyle}_${decStyle}`;
+    },
+    recolor: true,
+    optional: true, 
+    z: "behindFrontWing"
+  },
+
+  leghindreardeclineart2: { 
+    layerName: "leghindreardeclineart2",
+    styleInput: "hindlegdecStyle2",
+  assetPath: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const decStyle = inputs.hindlegdecStyle2?.value;
+    if (!legStyle || legStyle === "none") return null;
+    if (!decStyle || decStyle === "none") return null;
+    return `/proj/dragonbuilder/legdecor/hind_${legStyle}_rear_${decStyle}_lines.png`;
+  },
+    cacheKey: (inputs) => {
+      const legStyle = inputs.hindlegStyleSelect?.value;
+      const decStyle = inputs.hindlegdecStyle2?.value;
+      return `leghindreardeclineart2_${legStyle}_${decStyle}`;
+    },
+    recolor: false,
+    optional: true,
+    z: "behindFrontWing"
+  },
+
+leghindrearacc: { 
+  layerName: "leghindrearacc",
+  styleInput: "hindlegStyleSelect",
+ assetPath: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const accStyle = inputs.hindlegacc?.value;
+    if (!legStyle || legStyle === "none") return null;
+    if (!accStyle || accStyle === "none") return null;
+    return `/proj/dragonbuilder/acc_hindleg/${legStyle}_rear_${accStyle}.png`;
+  },
+  cacheKey: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const accStyle = inputs.hindlegacc?.value;
+    return `leghindrearacc_${legStyle}_${accStyle}`;
+  },
+  recolor: false,
+  optional: true,
+  z: "behindFrontWing",
+},
+
+leghindrearacc2: { 
+  layerName: "leghindrearacc2",
+  styleInput: "hindlegStyleSelect",
+ assetPath: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const accStyle = inputs.hindlegacc2?.value;
+    if (!legStyle || legStyle === "none") return null;
+    if (!accStyle || accStyle === "none") return null;
+    return `/proj/dragonbuilder/acc_hindleg/${legStyle}_rear_${accStyle}.png`;
+  },
+  cacheKey: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const accStyle = inputs.hindlegacc2?.value;
+    return `leghindrearacc2_${legStyle}_${accStyle}`;
+  },
+  recolor: false,
+  optional: true,
+  z: "behindFrontWing",
+},
 
 
   // Foreleg Rear
@@ -190,7 +306,7 @@ leghindrearlineart: {
     cacheKey: (inputs) => {
       const legStyle = inputs.forelegStyleSelect?.value;
       const markingStyle = inputs.forelegmarkingStyle2?.value;
-      return `legforerearmarking_${legStyle}_${markingStyle}`;
+      return `legforerearmarking2_${legStyle}_${markingStyle}`;
     },
     recolor: true,
     optional: true,
@@ -332,33 +448,33 @@ leghindrearlineart: {
     cacheKey: (inputs) => {
       const legStyle = inputs.forelegStyleSelect?.value;
       const accStyle = inputs.forelegacc?.value;
-      return `legforefrontacc_${legStyle}_${accStyle}`;
+      return `legforerearacc_${legStyle}_${accStyle}`;
     },
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 33
+    order: 17
   },
 
-    legforefrontacc2: {
-      layerName: "legforefrontacc2",
+    legforerearacc2: {
+      layerName: "legforerearacc2",
     styleInput: "forelegacc2",
     assetPath: (inputs) => {
       const legStyle = inputs.forelegStyleSelect?.value;
       const accStyle = inputs.forelegacc2?.value;
       if (!legStyle || legStyle === "none") return null;
       if (!accStyle || accStyle === "none") return null;
-      return `/proj/dragonbuilder/legdecor/fore_${legStyle}_front_${accStyle}_lines.png`;
+      return `/proj/dragonbuilder/acc_foreleg/${legStyle}_rear_${accStyle}.png`;
     },
     cacheKey: (inputs) => {
       const legStyle = inputs.forelegStyleSelect?.value;
       const accStyle = inputs.forelegacc2?.value;
-      return `legforefrontacc2_${legStyle}_${accStyle}`;
+      return `legforerearacc2_${legStyle}_${accStyle}`;
     },
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 33
+    order: 18
   },
 
 
@@ -478,8 +594,7 @@ leghindrearlineart: {
     cacheKey: (inputs) => `wingrearbone_${inputs.wingStyle.value}`,
     recolor: true,
     optional: true,
-    z: "behindFrontWing",
-    order: 23
+    z: "behindFrontWing"
   },  
 
   wingrearlineart: {
@@ -493,97 +608,42 @@ leghindrearlineart: {
     cacheKey: (inputs) => `wingrearlineart_${inputs.wingStyle.value}`,
     recolor: false,
     optional: true,
-    z: "behindFrontWing",
-    order: 24
+    z: "behindFrontWing"
+  },  
+
+    wingrearacc: {
+    layerName: "wingrearacc",
+    styleInput: "wingStyle",
+    assetPath: (inputs) => {
+      const wingStyle = inputs.wingStyle?.value;
+      const accStyle = inputs.wingacc?.value;
+      if (!wingStyle || wingStyle === "none") return null;
+      if (!accStyle || accStyle === "none") return null;
+      return `/proj/dragonbuilder/acc_wings/${wingStyle}_rear_${accStyle}.png`;
+    },
+    cacheKey: (inputs) => `wingrearacc_${inputs.wingStyle.value}_${inputs.wingacc.value}`,
+    recolor: false,
+    optional: true,
+    z: "behindFrontWing"
+  },  
+
+    wingrearacc2: {
+    layerName: "wingrearacc2",
+    styleInput: "wingStyle",
+    assetPath: (inputs) => {
+      const wingStyle = inputs.wingStyle?.value;
+      const accStyle = inputs.wingacc2?.value;
+      if (!wingStyle || wingStyle === "none") return null;
+      if (!accStyle || accStyle === "none") return null;
+      return `/proj/dragonbuilder/acc_wings/${wingStyle}_rear_${accStyle}.png`;
+    },
+    cacheKey: (inputs) => `wingrearacc2_${inputs.wingStyle.value}_${inputs.wingacc2.value}`,
+    recolor: false,
+    optional: true,
+    z: "behindFrontWing"
   },  
 
 
-
-  leghindreardeccolor: {
-    layerName: "leghindreardeccolor",
-    styleInput: "hindlegdecStyle",
-    colorInput: "hindlegdecColor",
-  assetPath: (inputs) => {
-    const legStyle = inputs.hindlegStyleSelect?.value;
-    const decStyle = inputs.hindlegdecStyle?.value;
-    if (!legStyle || legStyle === "none") return null;
-    if (!decStyle || decStyle === "none") return null;
-    return `/proj/dragonbuilder/legdecor/hind_${legStyle}_rear_${decStyle}_color.png`;
-  },
-    cacheKey: (inputs) => {
-      const legStyle = inputs.hindlegStyleSelect?.value;
-      const decStyle = inputs.hindlegdecStyle?.value;
-      return `leghindreardeccolor_${legStyle}_${decStyle}`;
-    },
-    recolor: true,
-    optional: true,
-    z: "behindFrontWing",
-    order: 25
-  },
-
-  leghindreardeclineart: {
-    layerName: "leghindreardeclineart",
-    styleInput: "hindlegdecStyle",
-  assetPath: (inputs) => {
-    const legStyle = inputs.hindlegStyleSelect?.value;
-    const decStyle = inputs.hindlegdecStyle?.value;
-    if (!legStyle || legStyle === "none") return null;
-    if (!decStyle || decStyle === "none") return null;
-    return `/proj/dragonbuilder/legdecor/hind_${legStyle}_rear_${decStyle}_lines.png`;
-  },
-    cacheKey: (inputs) => {
-      const legStyle = inputs.hindlegStyleSelect?.value;
-      const decStyle = inputs.hindlegdecStyle?.value;
-      return `leghindreardeclineart_${legStyle}_${decStyle}`;
-    },
-    recolor: false,
-    optional: true,
-    z: "behindFrontWing",
-    order: 26
-  },  
-
-  leghindreardeccolor2: {
-    layerName: "leghindreardeccolor2",
-    styleInput: "hindlegdecStyle2",
-    colorInput: "hindlegdecColor2",
-  assetPath: (inputs) => {
-    const legStyle = inputs.hindlegStyleSelect?.value;
-    const decStyle = inputs.hindlegdecStyle2?.value;
-    if (!legStyle || legStyle === "none") return null;
-    if (!decStyle || decStyle === "none") return null;
-    return `/proj/dragonbuilder/legdecor/hind_${legStyle}_rear_${decStyle}_color.png`;
-  },
-    cacheKey: (inputs) => {
-      const legStyle = inputs.hindlegStyleSelect?.value;
-      const decStyle = inputs.hindlegdecStyle2?.value;
-      return `leghindreardeccolor2_${legStyle}_${decStyle}`;
-    },
-    recolor: true,
-    optional: true, 
-    z: "behindFrontWing",
-    order: 27
-  },
-
-  leghindreardeclineart2: { 
-    layerName: "leghindreardeclineart2",
-    styleInput: "hindlegdecStyle2",
-  assetPath: (inputs) => {
-    const legStyle = inputs.hindlegStyleSelect?.value;
-    const decStyle = inputs.hindlegdecStyle2?.value;
-    if (!legStyle || legStyle === "none") return null;
-    if (!decStyle || decStyle === "none") return null;
-    return `/proj/dragonbuilder/legdecor/hind_${legStyle}_rear_${decStyle}_lines.png`;
-  },
-    cacheKey: (inputs) => {
-      const legStyle = inputs.hindlegStyleSelect?.value;
-      const decStyle = inputs.hindlegdecStyle2?.value;
-      return `leghindreardeclineart2_${legStyle}_${decStyle}`;
-    },
-    recolor: false,
-    optional: true,
-    z: "behindFrontWing",
-    order: 28
-  },
 
 
   // Facial Features Rear
@@ -599,8 +659,7 @@ leghindrearlineart: {
     cacheKey: (inputs) => `whiskerrear_${inputs.whiskerStyle.value}`,
     recolor: true,
     optional: true,
-    z: "behindFrontWing",
-    order: 29
+    z: "behindFrontWing"
   },
 
 whiskerrearlineart: {
@@ -614,8 +673,7 @@ whiskerrearlineart: {
     cacheKey: (inputs) => `whiskerrearlineart_${inputs.whiskerStyle.value}`,
     recolor: false,
     optional: true,
-    z: "behindFrontWing",
-    order: 30
+    z: "behindFrontWing"
 },
 
   fangrearbone: {
@@ -631,8 +689,7 @@ whiskerrearlineart: {
     cacheKey: (inputs) => `fangrearcolor_${inputs.fangStyle.value}`,
     recolor: true,
     optional: true,
-    z: "behindFrontWing",
-    order: 31
+    z: "behindFrontWing"
   },
 
   fangrearlineart: {
@@ -647,7 +704,7 @@ whiskerrearlineart: {
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 32
+    order: 33
   },
 
   earrearbase: {
@@ -663,7 +720,7 @@ whiskerrearlineart: {
     optional: true,
     recolor: true,
     z: "behindFrontWing",
-    order: 33
+    order: 34
   },
 
   earrearflesh: {
@@ -679,7 +736,7 @@ whiskerrearlineart: {
     recolor: true,  
     optional: true,
     z: "behindFrontWing",
-    order: 34
+    order: 35
   },
 
   earrearlineart: {
@@ -694,7 +751,28 @@ whiskerrearlineart: {
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 35
+    order: 36
+  },
+
+  earrearacc: {
+    layerName: "earrearacc",
+    styleInput: "earacc",
+    assetPath: (inputs) => {
+      const earStyle = inputs.earStyle?.value;
+      const accStyle = inputs.earacc?.value;
+      if (!earStyle || earStyle === "none") return null;
+      if (!accStyle || accStyle === "none") return null;
+      return `/proj/dragonbuilder/acc_ears/rear_${earStyle}_${accStyle}.png`;
+    },
+    cacheKey: (inputs) => {
+      const earStyle = inputs.earStyle?.value;
+      const accStyle = inputs.earacc?.value;
+      return `earrearacc_${earStyle}_${accStyle}`;
+    },
+    recolor: false,
+    optional: true,
+    z: "behindFrontWing",
+    order: 37
   },
 
   hornrearcolor: {
@@ -710,7 +788,7 @@ whiskerrearlineart: {
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 36
+    order: 38
   },
 
   hornrearlineart: {
@@ -725,23 +803,24 @@ if (!style || style === "none") return null;
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 37
+    order: 39
   },
 
-  hornaccrear: { 
-    layerName: "hornaccrear",
+  hornrearacc: { 
+    layerName: "hornrearacc",
     styleInput: "hornAcc",
     assetPath: (inputs) => {
       const hornStyle = inputs.hornStyle?.value;
-      const accStyle = inputs.hornAccStyle?.value;
+      const accStyle = inputs.hornAcc?.value;
       if (!hornStyle || hornStyle === "none") return null;
       if (!accStyle || accStyle === "none") return null;
-      return `/proj/dragonbuilder/hornacc/${hornStyle}_rear_${accStyle}.png`;
+      return `/proj/dragonbuilder/acc_horns/${hornStyle}_rear_${accStyle}.png`;
     },
+    cacheKey: (inputs) => `hornrearacc_${inputs.hornStyle.value}_${inputs.hornAcc.value}`,
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 38
+    order: 40
   },  
 
   // Base
@@ -755,7 +834,7 @@ if (!style || style === "none") return null;
     recolor: true,
     optional: false,
     z: "behindFrontWing",
-    order: 39
+    order: 41
   },
 
   marking1: {
@@ -772,7 +851,7 @@ if (!style || style === "none") return null;
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 40
+    order: 42
   },
 
   marking2: {
@@ -789,7 +868,7 @@ if (!style || style === "none") return null;
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 41
+    order: 43
   },
 
   marking3: {
@@ -806,7 +885,7 @@ if (!style || style === "none") return null;
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 42
+    order: 44
   },
 
   tailmarking: {
@@ -823,7 +902,7 @@ if (!style || style === "none") return null;
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 43
+    order: 45
   },
 
   tailmarking2: {
@@ -840,7 +919,7 @@ if (!style || style === "none") return null;
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 44
+    order: 46
   },
 
     eyemarking: {
@@ -857,10 +936,10 @@ if (!style || style === "none") return null;
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 45
+    order: 47
   },
 
-    eyemarking2: {
+  eyemarking2: {
     layerName: "eyemarking2",
     styleInput: "eyeMarkingStyle2",
     colorInput: "eyeMarkingColor2",
@@ -886,7 +965,7 @@ lineart: { //rename to baselineart
   recolor: false,
   optional: false,
   z: "behindFrontWing",
-  order: 47
+  order: 48
 },
 
 basetexture: {
@@ -902,7 +981,7 @@ basetexture: {
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 48
+    order: 49
 },
 
   // Belly
@@ -921,7 +1000,7 @@ basetexture: {
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 49
+    order: 50
   },
 
   bellylineart: {
@@ -937,7 +1016,7 @@ basetexture: {
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 50
+    order: 51
   },
 
   // Facial Features Front
@@ -956,7 +1035,7 @@ basetexture: {
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 51
+    order: 52
   },
 
   snoutmarking: { //uses multiple style inputs BUT doesn't care if snout style is None
@@ -974,11 +1053,29 @@ basetexture: {
   recolor: true,
   optional: true,
     z: "behindFrontWing",
-    order: 52
+    order: 53
 
   },
 
 
+  snoutmarking2: { //uses multiple style inputs BUT doesn't care if snout style is None
+    layerName: "snoutmarking2",
+    styleInput: "snoutmarkingStyle2",
+    colorInput: "snoutmarkingColor2",
+    assetPath: (inputs) => {
+      const snoutStyle = inputs.snoutStyle?.value;
+      const markingStyle = inputs.snoutmarkingStyle2?.value;
+      if (!markingStyle || markingStyle === "none") return null;
+      return `/proj/dragonbuilder/markings_snout/${snoutStyle}_${markingStyle}.png`;
+    },
+    cacheKey: (inputs) =>
+      `snoutmarking2_${inputs.snoutStyle.value}_${inputs.snoutmarkingStyle2.value}`, 
+  recolor: true,
+  optional: true,
+    z: "behindFrontWing",
+    order: 54
+
+  },
 
   snoutlineart: {
     layerName: "snoutlineart",
@@ -994,44 +1091,42 @@ basetexture: {
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 53
+    order: 55
   },
 
-  snoutaddcolor: { //uses multiple style inputs
+  snoutaddcolor: { 
     layerName: "snoutaddcolor",
-    styleInput: "snoutaddStyle",
-    colorInput: "snoutaddColor",
+    styleInput: "snoutAddStyle",
+    colorInput: "snoutAddColor",
     assetPath: (inputs) => {
-      const decorstyle = inputs.snoutaddStyle?.value;
+      const decorstyle = inputs.snoutAddStyle?.value;
       const snoutstyle = inputs.snoutStyle?.value;
-      if (!snoutstyle || snoutstyle === "none") return null;
       if (!decorstyle || decorstyle === "none") return null;
       return `/proj/dragonbuilder/snoutdecor/${snoutstyle}_${decorstyle}_color.png`;
     },
     cacheKey: (inputs) =>
-      `snoutaddcolor_${inputs.snoutaddStyle.value}`,  
+      `snoutaddcolor_${inputs.snoutStyle.value}_${inputs.snoutAddStyle.value}`,  
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 54
+    order: 56
   },
 
   snoutaddlineart: {
     layerName: "snoutaddlineart",
-    styleInput: "snoutaddStyle",
+    styleInput: "snoutAddStyle",
     assetPath: (inputs) => {
-      const decorstyle = inputs.snoutaddStyle?.value;
+      const decorstyle = inputs.snoutAddStyle?.value;
       const snoutstyle = inputs.snoutStyle?.value;
-      if (!snoutstyle || snoutstyle === "none") return null;
       if (!decorstyle || decorstyle === "none") return null;
       return `/proj/dragonbuilder/snoutdecor/${snoutstyle}_${decorstyle}_lines.png`;
     },
     cacheKey: (inputs) =>
-      `snoutaddlineart_${inputs.snoutaddStyle.value}`,    
+      `snoutaddlineart_${inputs.snoutStyle.value}_${inputs.snoutAddStyle.value}`,    
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 55
+    order: 57
   },
 
   mouthflesh: {
@@ -1048,7 +1143,7 @@ basetexture: {
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 56
+    order: 58
   },
 
   mouthbone: {
@@ -1065,7 +1160,7 @@ basetexture: {
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 57
+    order: 59
   },
 
   mouthlineart: {
@@ -1081,7 +1176,7 @@ basetexture: {
     recolor: false,
     optional: true,
     z: "behindFrontWing",
-    order: 58
+    order: 60
   },
 
 eyescleracolor: {
@@ -1098,7 +1193,7 @@ eyescleracolor: {
   recolor: true,
   optional: false,
   z: "behindFrontWing",
-  order: 59
+  order: 60
 },  
 
 eyecolor: {
@@ -1352,6 +1447,21 @@ assetPath: (inputs) => {
     order: 74
   },
 
+    tailacc2: {
+    layerName: "tailacc2",
+    styleInput: "tailacc2",
+    assetPath: (inputs) => {
+      const style = inputs.tailacc2?.value;
+      if (!style || style === "none") return null;
+      return `/proj/dragonbuilder/acc_tail/${style}.png`;
+    },
+    cacheKey: (inputs) =>
+      `tailacc2_${inputs.tailacc2.value}`,
+    optional: true,
+    recolor: false,
+    z: "behindFrontWing",
+  },
+
     taildeccolor: {
     layerName: "taildeccolor",
     styleInput: "taildecStyle",
@@ -1365,7 +1475,6 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "behindFrontWing",
-    order: 75
   },
 
 
@@ -1381,7 +1490,6 @@ assetPath: (inputs) => {
     optional: true,
     recolor: false,
     z: "behindFrontWing",
-    order: 76
   },
 
   taildeccolor2: {
@@ -1432,21 +1540,8 @@ assetPath: (inputs) => {
     order: 79
   },
 
-  torsoacc2: {
-    layerName: "torsoacc2",
-    styleInput: "torsoacc2",
-    assetPath: (inputs) => {
-      const style = inputs.torsoacc2?.value;
-      if (!style || style === "none") return null;
-      return `/proj/dragonbuilder/acc_torso/${style}.png`;
-    },
-    cacheKey: (inputs) =>
-      `torsoacc2_${inputs.torsoacc2.value}`,
-    optional: true,
-    recolor: false,
-    z: "behindFrontWing",
-    order: 80
-  },
+
+
 
   ///////////////////////////////////////////
 
@@ -1464,8 +1559,7 @@ assetPath: (inputs) => {
       `wingfrontbase_${inputs.wingStyle.value}`,
     recolor: true,
     optional: true,
-    z: "frontWing",
-    order: 1
+    z: "frontWing"
   },
 
   wingfrontcolor: {
@@ -1481,8 +1575,7 @@ assetPath: (inputs) => {
       `wingfrontcolor_${inputs.wingStyle.value}`,
     recolor: true,
     optional: true,
-    z: "frontWing",
-    order: 2
+    z: "frontWing"
   },
 
   wingfrontventralmarking: { 
@@ -1499,8 +1592,7 @@ assetPath: (inputs) => {
     cacheKey: (inputs) => `wingfrontventralmarking_${inputs.wingStyle.value}_${inputs.wingmarkingventralStyle.value}`,
     recolor: true,
     optional: true,
-    z: "frontWing",
-    order: 3
+    z: "frontWing"
   },
 
   wingfrontventralmarking2: { 
@@ -1517,8 +1609,7 @@ assetPath: (inputs) => {
     cacheKey: (inputs) => `wingfrontventralmarking2_${inputs.wingStyle.value}_${inputs.wingmarkingventralStyle2.value}`,
     recolor: true,
     optional: true,
-    z: "frontWing",
-    order: 4
+    z: "frontWing"
   },
 
   wingfrontdorsalmarking: { 
@@ -1535,8 +1626,7 @@ assetPath: (inputs) => {
     cacheKey: (inputs) => `wingfrontdorsalmarking_${inputs.wingStyle.value}_${inputs.wingmarkingdorsalStyle.value}`,
     recolor: true,
     optional: true,
-    z: "frontWing",
-    order: 5
+    z: "frontWing"
   },
 
   wingfrontdorsalmarking2: { 
@@ -1553,8 +1643,7 @@ assetPath: (inputs) => {
     cacheKey: (inputs) => `wingfrontdorsalmarking2_${inputs.wingStyle.value}_${inputs.wingmarkingdorsalStyle2.value}`,
     recolor: true,
     optional: true,
-    z: "frontWing",
-    order: 6
+    z: "frontWing"
   },
 
   wingfrontbone: {
@@ -1570,8 +1659,7 @@ assetPath: (inputs) => {
       `wingfrontbone_${inputs.wingStyle.value}`,
     recolor: true,
     optional: true,
-    z: "frontWing",
-    order: 7
+    z: "frontWing"
   },
 
   wingfrontlineart: {
@@ -1585,8 +1673,42 @@ assetPath: (inputs) => {
     cacheKey: inputs =>
       `wingfrontlineart_${inputs.wingStyle.value}`,
     recolor: false,
-    z: "frontWing",
-    order: 8
+    optional: true,
+    z: "frontWing"
+  },
+
+    wingfrontacc: {
+    layerName: "wingfrontacc",
+    styleInput: "wingStyle",
+    assetPath: (inputs) => {
+      const wingStyle = inputs.wingStyle?.value;
+      const accStyle = inputs.wingacc?.value;
+      if (!wingStyle || wingStyle === "none") return null;
+      if (!accStyle || accStyle === "none") return null;
+      return `/proj/dragonbuilder/acc_wings/${wingStyle}_front_${accStyle}.png`;
+    },
+    cacheKey: inputs =>
+      `wingfrontacc_${inputs.wingStyle.value}_${inputs.wingacc.value}`,
+    recolor: false,
+    optional: true,
+    z: "frontWing"
+  },
+
+    wingfrontacc2: {
+    layerName: "wingfrontacc2",
+    styleInput: "wingStyle",
+    assetPath: (inputs) => {
+      const wingStyle = inputs.wingStyle?.value;
+      const accStyle = inputs.wingacc2?.value;
+      if (!wingStyle || wingStyle === "none") return null;
+      if (!accStyle || accStyle === "none") return null;
+      return `/proj/dragonbuilder/acc_wings/${wingStyle}_front_${accStyle}.png`;
+    },
+    cacheKey: inputs =>
+      `wingfrontacc2_${inputs.wingStyle.value}_${inputs.wingacc2.value}`,
+    recolor: false,
+    optional: true,
+    z: "frontWing"
   },
 
   //////////////////////////////////////////
@@ -1792,6 +1914,127 @@ assetPath: (inputs) => {
     order: 10
   },
 
+  leghindfrontacc: { 
+  layerName: "leghindfrontacc",
+  styleInput: "hindlegStyleSelect",
+ assetPath: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const accStyle = inputs.hindlegacc?.value;
+    if (!legStyle || legStyle === "none") return null;
+    if (!accStyle || accStyle === "none") return null;
+    return `/proj/dragonbuilder/acc_hindleg/${legStyle}_front_${accStyle}.png`;
+  },
+  cacheKey: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const accStyle = inputs.hindlegacc?.value;
+    return `leghindfrontacc_${legStyle}_${accStyle}`;
+  },
+  recolor: false,
+  optional: true,
+  z: "inFrontOfWing",
+  order: 11
+},
+  leghindfrontacc2: { 
+  layerName: "leghindfrontacc2",
+  styleInput: "hindlegStyleSelect",
+ assetPath: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const accStyle = inputs.hindlegacc2?.value;
+    if (!legStyle || legStyle === "none") return null;
+    if (!accStyle || accStyle === "none") return null;
+    return `/proj/dragonbuilder/acc_hindleg/${legStyle}_front_${accStyle}.png`;
+  },
+  cacheKey: (inputs) => {
+    const legStyle = inputs.hindlegStyleSelect?.value;
+    const accStyle = inputs.hindlegacc2?.value;
+    return `leghindfrontacc2_${legStyle}_${accStyle}`;
+  },
+  recolor: false,
+  optional: true,
+  z: "inFrontOfWing",
+  order: 12
+},
+
+
+
+
+  // Neck Add-ons
+  neckaddcolor: {
+    layerName: "neckaddcolor",
+    styleInput: "neckaddstyle",
+    colorInput: "neckaddcolor",
+    assetPath: (inputs) => {
+      const style = inputs.neckaddstyle?.value;
+      const color = inputs.neckaddcolor?.value;
+      if (!style || style === "none") return null;
+      if (!color || color === "none") return null;
+      return `/proj/dragonbuilder/neckdecor/${style}_color.png`;
+    },
+    cacheKey: (inputs) => {
+      return `neckaddcolor_${inputs.neckaddstyle.value}`;
+    },
+    recolor: true,
+    optional: true,
+    z: "inFrontOfWing",
+    order: 12
+  },
+
+  neckaddlines: {
+    layerName: "neckaddlines",
+    styleInput: "neckaddstyle",
+    assetPath: (inputs) => {
+      const style = inputs.neckaddstyle?.value;
+      const color = inputs.neckaddcolor?.value;
+      if (!style || style === "none") return null;
+      if (!color || color === "none") return null;
+      return `/proj/dragonbuilder/neckdecor/${style}_lines.png`;
+    },
+    cacheKey: (inputs) => {
+      return `neckaddlines_${inputs.neckaddstyle.value}`;
+    },
+    optional: true,
+    z: "inFrontOfWing",
+    order: 13,
+    recolor: false
+  },
+
+
+    neckaddcolor2: {
+    layerName: "neckaddcolor2",
+    styleInput: "neckaddstyle2",
+    colorInput: "neckaddcolor2",
+    assetPath: (inputs) => {
+      const style = inputs.neckaddstyle2?.value;
+      const color = inputs.neckaddcolor2?.value;
+      if (!style || style === "none") return null;
+      if (!color || color === "none") return null;
+      return `/proj/dragonbuilder/neckdecor/${style}_color.png`;
+    },
+    cacheKey: (inputs) => {
+      return `neckaddcolor2_${inputs.neckaddstyle2.value}`;
+    },
+    recolor: true,
+    optional: true,
+    z: "inFrontOfWing",
+    order: 14
+  },
+
+  neckaddlines2: {
+    layerName: "neckaddlines2",
+    styleInput: "neckaddstyle2",
+    assetPath: (inputs) => {
+      const style = inputs.neckaddstyle2?.value;
+      if (!style || style === "none") return null;
+      return `/proj/dragonbuilder/neckdecor/${style}_lines.png`;
+    },
+    cacheKey: (inputs) => {
+      return `neckaddlines2_${inputs.neckaddstyle2.value}`;
+    },
+    optional: true,
+    z: "inFrontOfWing",
+    order: 15,
+    recolor: false
+  },
 
     // Jaw Dec 2 (behind ear)
     jawdeccolor2: {
@@ -1807,7 +2050,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 11
+    order: 16
   },
 
   jawdeclineart2: {
@@ -1821,7 +2064,7 @@ assetPath: (inputs) => {
     cacheKey: (inputs) => `jawdeclineart2_${inputs.jawdecStyle2.value}`,
     recolor: false,
     z: "inFrontOfWing",
-    order: 12
+    order: 17
   },
 
   // Front Ear
@@ -1838,7 +2081,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 13
+    order: 18
   },
 
   earfrontflesh: {
@@ -1854,7 +2097,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 14
+    order: 19
   }, 
 
   earfrontlineart: {
@@ -1869,7 +2112,25 @@ assetPath: (inputs) => {
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 15
+    order: 20
+  },
+
+  earfrontacc: {
+    layerName: "earfrontacc",
+    styleInput: "earacc",
+    assetPath: (inputs) => {      
+      const earStyle = inputs.earStyle?.value;
+      const accStyle = inputs.earacc?.value;
+      if (!earStyle || earStyle === "none") return null;
+      if (!accStyle || accStyle === "none") return null;
+      return `/proj/dragonbuilder/acc_ears/front_${earStyle}_${accStyle}.png`;
+    },  
+    cacheKey: (inputs) =>
+      `earfrontacc_${inputs.earStyle?.value}_${inputs.earacc.value}`,
+    optional: true,
+    recolor: false,
+    z: "inFrontOfWing",
+    order: 21
   },
 
   // Jaw Dec 1 (in front of ear)
@@ -1886,7 +2147,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 16
+    order: 22
   },
 
   jawdeclineart: {
@@ -1900,7 +2161,7 @@ assetPath: (inputs) => {
     cacheKey: (inputs) => `jawdeclineart_${inputs.jawdecStyle.value}`,
     recolor: false,
     z: "inFrontOfWing",
-    order: 17
+    order: 23
   },
 
   // Head top add-on
@@ -1917,7 +2178,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 18
+    order: 24
   },
 
   headtoplineart: {
@@ -1932,7 +2193,23 @@ assetPath: (inputs) => {
     optional: true,
     recolor: false,
     z: "inFrontOfWing",
-    order: 19
+    order: 25
+  },
+
+  
+    headacc: {
+    layerName: "headacc",
+    styleInput: "headacc",
+    assetPath: (inputs) => {
+      const style = inputs.headacc?.value;
+      if (!style || style === "none") return null;
+      return `/proj/dragonbuilder/acc_head/${style}.png`;
+    },
+    cacheKey: (inputs) =>
+      `headacc_${inputs.headacc.value}`,
+    optional: true,
+    recolor: false,
+    z: "inFrontOfWing",
   },
 
   // Front Horn
@@ -1949,7 +2226,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 20
+    order: 27
   },
 
   hornfrontlineart: {
@@ -1964,28 +2241,58 @@ assetPath: (inputs) => {
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 21
+    order: 28
   },
 
-  hornaccfront: { // uses multiple style inputs
-    layerName: "hornaccfront",
+  hornfrontacc: {
+    layerName: "hornfrontacc",
     styleInput: "hornAcc",
     assetPath: (inputs) => {
       const hornStyle = inputs.hornStyle?.value;
-      const accStyle = inputs.hornAccStyle?.value;
+      const accStyle = inputs.hornAcc?.value;
       if (!hornStyle || hornStyle === "none") return null;
       if (!accStyle || accStyle === "none") return null;
-      return `/proj/dragonbuilder/hornacc/${hornStyle}_front_${accStyle}.png`;
+      return `/proj/dragonbuilder/acc_horns/${hornStyle}_front_${accStyle}.png`;
     },
+    cacheKey: (inputs) => `hornfrontacc_${inputs.hornStyle.value}_${inputs.hornAcc.value}`,
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 22
+    order: 29
   },  
 
-    // Torso Accessory
+    neckacc2: {
+    layerName: "neckacc2",
+    styleInput: "neckacc2",
+    assetPath: (inputs) => {
+      const style = inputs.neckacc2?.value;
+      if (!style || style === "none") return null;
+      return `/proj/dragonbuilder/acc_neck/${style}.png`;
+    },
+    cacheKey: (inputs) =>
+      `neckacc2_${inputs.neckacc2.value}`,
+    optional: true,
+    recolor: false,
+    z: "inFrontOfWing",
+  },
 
-  torsoacc: {
+
+    headacc2: {
+    layerName: "headacc2",
+    styleInput: "headacc2",
+    assetPath: (inputs) => {
+      const style = inputs.headacc2?.value;
+      if (!style || style === "none") return null;
+      return `/proj/dragonbuilder/acc_head/${style}.png`;
+    },
+    cacheKey: (inputs) =>
+      `headacc2_${inputs.headacc2.value}`,
+    optional: true,
+    recolor: false,
+    z: "inFrontOfWing",
+  },
+
+    torsoacc: {
     layerName: "torsoacc",
     styleInput: "torsoacc",
     assetPath: (inputs) => {
@@ -1998,8 +2305,8 @@ assetPath: (inputs) => {
     optional: true,
     recolor: false,
     z: "inFrontOfWing",
-    order: 23
   },
+
 
   // Foreleg Front
 
@@ -2016,7 +2323,6 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 24
   },
 
     legforefrontmarking: { 
@@ -2037,7 +2343,7 @@ assetPath: (inputs) => {
     },
     recolor: true,
     z: "inFrontOfWing",
-    order: 25
+    order: 33
   },  
 
   legforefrontflesh: {
@@ -2053,7 +2359,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 26
+    order: 34
   },
 
   legforefrontmarking2: { 
@@ -2074,7 +2380,7 @@ assetPath: (inputs) => {
     },
     recolor: true,
     z: "inFrontOfWing",
-    order: 27
+    order: 35
   },
 
   legforefrontbone: {
@@ -2090,7 +2396,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 28
+    order: 36
   },
 
   legforefrontlineart: {
@@ -2105,7 +2411,7 @@ assetPath: (inputs) => {
     optional: true,
     recolor: false,
     z: "inFrontOfWing",
-    order: 29
+    order: 37
   },
 
   legforefrontdeccolor: { // works! use for reference!
@@ -2127,7 +2433,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 30
+    order: 38
   },
 
   legforefrontdeclineart: { // works! use for reference!
@@ -2148,7 +2454,7 @@ assetPath: (inputs) => {
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 31
+    order: 38
   },
 
   legforefrontdeccolor2: { 
@@ -2170,7 +2476,7 @@ assetPath: (inputs) => {
     recolor: true,
     optional: true,
     z: "inFrontOfWing",
-    order: 32
+    order: 39
   },
 
   legforefrontdeclineart2: { 
@@ -2191,7 +2497,7 @@ assetPath: (inputs) => {
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 33
+    order: 40
   },
 
   legforefrontacc: {
@@ -2202,7 +2508,7 @@ assetPath: (inputs) => {
       const accStyle = inputs.forelegacc?.value;
       if (!legStyle || legStyle === "none") return null;
       if (!accStyle || accStyle === "none") return null;
-      return `/proj/dragonbuilder/legdecor/fore_${legStyle}_front_${accStyle}_lines.png`;
+      return `/proj/dragonbuilder/acc_foreleg/${legStyle}_front_${accStyle}.png`;
     },
     cacheKey: (inputs) => {
       const legStyle = inputs.forelegStyleSelect?.value;
@@ -2212,7 +2518,7 @@ assetPath: (inputs) => {
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 33
+    order: 41
   },
 
     legforefrontacc2: {
@@ -2223,7 +2529,7 @@ assetPath: (inputs) => {
       const accStyle = inputs.forelegacc2?.value;
       if (!legStyle || legStyle === "none") return null;
       if (!accStyle || accStyle === "none") return null;
-      return `/proj/dragonbuilder/legdecor/fore_${legStyle}_front_${accStyle}_lines.png`;
+      return `/proj/dragonbuilder/acc_foreleg/${legStyle}_front_${accStyle}.png`;
     },
     cacheKey: (inputs) => {
       const legStyle = inputs.forelegStyleSelect?.value;
@@ -2233,10 +2539,26 @@ assetPath: (inputs) => {
     recolor: false,
     optional: true,
     z: "inFrontOfWing",
-    order: 33
+    order: 42
   },
 
-  // Head and Neck Accessories
+
+
+    torsoacc2: {
+    layerName: "torsoacc2",
+    styleInput: "torsoacc2",
+    assetPath: (inputs) => {
+      const style = inputs.torsoacc2?.value;
+      if (!style || style === "none") return null;
+      return `/proj/dragonbuilder/acc_torso/${style}.png`;
+    },
+    cacheKey: (inputs) =>
+      `torsoacc2_${inputs.torsoacc2.value}`,
+    optional: true,
+    recolor: false,
+    z: "inFrontOfWing",
+  },
+
   neckacc: {
     layerName: "neckacc",
     styleInput: "neckacc",
@@ -2250,66 +2572,7 @@ assetPath: (inputs) => {
     optional: true,
     recolor: false,
     z: "inFrontOfWing",
-    order: 34
   },
-
-  neckaddcolor: {
-    layerName: "neckaddColor",
-    styleInput: "neckaddStyle",
-    colorInput: "neckaddColor",
-    assetPath: (inputs) => {
-      const style = inputs.neckaddStyle?.value;
-      const color = inputs.neckaddColor?.value;
-      if (!style || style === "none") return null;
-      if (!color || color === "none") return null;
-      return `/proj/dragonbuilder/neckdecor/${style}_${color}.png`;
-    },
-    cacheKey: (inputs) => {
-      const style = inputs.neckaddStyle?.value;
-      const color = inputs.neckaddColor?.value;
-      return `neckaddColor_${style}_${color}`;
-    },
-    recolor: true,
-    optional: true,
-    z: "inFrontOfWing",
-    order: 35
-  },
-
-  neckaddlines: {
-    layerName: "neckaddLines",
-    styleInput: "neckaddStyle",
-    assetPath: (inputs) => {
-      const style = inputs.neckaddStyle?.value;
-      const color = inputs.neckaddColor?.value;
-      if (!style || style === "none") return null;
-      if (!color || color === "none") return null;
-      return `/proj/dragonbuilder/neckdecor/${style}_${color}.png`;
-    },
-    cacheKey: (inputs) => {
-      const style = inputs.neckaddStyle?.value;
-      return `neckaddLines_${style}`;
-    },
-    optional: true,
-    z: "inFrontOfWing",
-    order: 36
-  },
-
-  headacc: {
-    layerName: "headacc",
-    styleInput: "headacc",
-    assetPath: (inputs) => {
-      const style = inputs.headacc?.value;
-      if (!style || style === "none") return null;
-      return `/proj/dragonbuilder/acc_head/${style}.png`;
-    },
-    cacheKey: (inputs) =>
-      `headacc_${inputs.headacc.value}`,
-    optional: true,
-    recolor: false,
-    z: "inFrontOfWing",
-    order: 37
-  },
-
 
   whiskerfront: {
     layerName: "whiskerfront",
@@ -2325,7 +2588,6 @@ assetPath: (inputs) => {
     optional: true,
     recolor: true,
     z: "inFrontOfWing",
-    order: 38
   },
   
   whiskerfrontlineart: {
@@ -2341,7 +2603,7 @@ assetPath: (inputs) => {
     optional: true,
     recolor: false,
     z: "inFrontOfWing",
-    order: 39
+    order: 47
   },
 
 

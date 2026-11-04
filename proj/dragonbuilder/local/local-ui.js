@@ -574,9 +574,12 @@
           else window.location.href = url;
           setTimeout(() => URL.revokeObjectURL(url), 5000);
         } else {
+          const nameInput = document.getElementById('dragonname');
+          const rawName = nameInput ? nameInput.value : '';
+          const cleanName = rawName.replace(/[^a-zA-Z0-9 \-_]/g, '').trim();
           const link = document.createElement('a');
           link.href = url;
-          link.download = 'dragon.png';
+          link.download = cleanName ? `${cleanName}.png` : 'dragon.png';
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -586,6 +589,14 @@
     };
     wrapped.__localBg = true;
     db.downloadImage = wrapped;
+  }
+
+  function setupDragonName() {
+    const input = document.getElementById('dragonname');
+    if (!input) return;
+    const apply = () => { input.placeholder = t('Name your dragon...'); };
+    apply();
+    window.addEventListener('local-lang-change', apply);
   }
 
   function enhanceSelect(select) {
@@ -802,6 +813,7 @@
     setupCustomSelects();
     setupBackgroundPanel();
     installDownloadWithBackground();
+    setupDragonName();
   });
 
   window.addEventListener('local-lang-change', () => {

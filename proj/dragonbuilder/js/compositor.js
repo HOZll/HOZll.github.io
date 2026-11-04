@@ -59,7 +59,39 @@ DragonBuilder.recolorImageAsync = async function (img, color) {
 };
 
 
-// MERGE LAYERS FUNCTION
+// MERGE LAYERS FUNCTION - old
+// DragonBuilder.mergeLayers = function () {
+//   const finalCtx = DragonBuilder.ctx.final;
+//   const finalCanvas = DragonBuilder.canvases.final;
+//   const hideFrontWing = document.getElementById("hideFrontWing")?.checked;
+
+//   finalCtx.clearRect(0, 0, finalCanvas.width, finalCanvas.height);
+
+//   const registry = DragonBuilder.layerRegistry;
+
+//   DragonBuilder.zOrder.forEach(zLevel => {
+
+//     if (zLevel === "frontWing" && hideFrontWing) return;
+
+//     const layers = Object.entries(registry)
+//       .filter(([_, layer]) => layer.z === zLevel)
+//       .sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0));
+
+//     for (const [name] of layers) {
+//       const canvas = DragonBuilder.canvases[name];
+//       if (!canvas || !canvas._hasContent) continue;
+
+//       finalCtx.drawImage(canvas, 0, 0);
+//     }
+//   });
+//   if (!DragonBuilder._lastExport || Date.now() - DragonBuilder._lastExport > 150) {
+//     const imgEl = document.getElementById("finalImage");
+//     if (imgEl) imgEl.src = finalCanvas.toDataURL();
+//     DragonBuilder._lastExport = Date.now();
+//   }
+// };
+
+// MERGE LAYERS FUNCTION - new testing
 DragonBuilder.mergeLayers = function () {
   const finalCtx = DragonBuilder.ctx.final;
   const finalCanvas = DragonBuilder.canvases.final;
@@ -70,12 +102,12 @@ DragonBuilder.mergeLayers = function () {
   const registry = DragonBuilder.layerRegistry;
 
   DragonBuilder.zOrder.forEach(zLevel => {
-
     if (zLevel === "frontWing" && hideFrontWing) return;
 
+    // No sort: Object.entries() yields layers in declaration order,
+    // and filter() preserves that order within each z level.
     const layers = Object.entries(registry)
-      .filter(([_, layer]) => layer.z === zLevel)
-      .sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0));
+      .filter(([_, layer]) => layer.z === zLevel);
 
     for (const [name] of layers) {
       const canvas = DragonBuilder.canvases[name];
@@ -85,7 +117,6 @@ DragonBuilder.mergeLayers = function () {
     }
   });
 
-  // Throttle expensive export
   if (!DragonBuilder._lastExport || Date.now() - DragonBuilder._lastExport > 150) {
     const imgEl = document.getElementById("finalImage");
     if (imgEl) imgEl.src = finalCanvas.toDataURL();

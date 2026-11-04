@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dragon Builder</title>
+<title>Dragon Builder — Local</title>
 <link rel="icon" href="data:,">
 <script>(function(){try{var m=localStorage.getItem('db.theme')||'auto';var d=m==='dark'||(m==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();</script>
 <style>
@@ -444,7 +444,7 @@ color: #e3a6ff;
   cursor: pointer;
 }
 </style>
-<link rel="stylesheet" href="/proj/dragonbuilder/local/local-ui.css?v=mvtqbpy3">
+<link rel="stylesheet" href="/proj/dragonbuilder/local/local-ui.css?v=mw22acy4">
 <script src="/proj/dragonbuilder/js/core.js"></script>
 <script src="/proj/dragonbuilder/js/utils.js"></script>
 <script src="/proj/dragonbuilder/js/layers.js"></script>
@@ -455,14 +455,14 @@ color: #e3a6ff;
 <script src="/proj/dragonbuilder/js/listeners.js"></script>
 <script src="/proj/dragonbuilder/js/init.js"></script>
 <script src="/proj/dragonbuilder/js/randomize.js"></script>
-<script src="/proj/dragonbuilder/local/i18n.js?v=mvtqbpy3"></script>
-<script src="/proj/dragonbuilder/local/local-ui.js?v=mvtqbpy3"></script>
+<script src="/proj/dragonbuilder/local/i18n.js?v=mw22acy4"></script>
+<script src="/proj/dragonbuilder/local/local-ui.js?v=mw22acy4"></script>
 </head>
 <body>
 <div class="local-shell">
 <header class="local-header">
   <div class="brand">
-    <h1>Dragon Builder</h1>
+    <h1>Dragon Builder <span class="badge">OFFLINE</span></h1>
     <p class="subtitle"><span class="subtitle-text">MonsterBrainSoup</span><a class="brand-link" href="https://www.monsterbrainsoup.com/dragon-builder/" target="_blank" rel="noopener noreferrer"><span>Original site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a></p>
   </div>
   <div class="header-controls">
@@ -485,11 +485,14 @@ color: #e3a6ff;
 <canvas id="canvasEarFrontBase" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEarFrontFlesh" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEarFrontLineart" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasEarFrontAcc" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEarRearBase" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEarRearFlesh" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEarRearLineart" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasEarRearAcc" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEyeScleraColor" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEyeMarking" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasEyeMarking2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEyeColor" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEyePupil" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasEyelineart" width="1200" height="1000" style="display:none;"></canvas>
@@ -506,6 +509,7 @@ color: #e3a6ff;
 <canvas id="canvasForelegReardecLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasForelegReardecLineart2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHeadacc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasHeadacc2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHeadtopcolor" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHeadtoplineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHindlegFrontdecColor" width="1200" height="1000" style="display:none;"></canvas>
@@ -516,6 +520,10 @@ color: #e3a6ff;
 <canvas id="canvasHindlegReardecColor2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHindlegReardecLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHindlegReardecLineart2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegHindFrontAcc2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegHindRearAcc2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegForeRearAcc2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegForeFrontAcc2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHornFrontColor" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHornFrontLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasHornFrontAcc" width="1200" height="1000" style="display:none;"></canvas>
@@ -532,6 +540,12 @@ color: #e3a6ff;
 <canvas id="canvasLegForeFrontLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasLegForeFrontMarking" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasLegForeFrontMarking2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegForeFrontAcc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegForeRearAcc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasWingFrontAcc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasWingRearAcc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasWingFrontAcc2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasWingRearAcc2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasLegForeRearBase" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasLegForeRearBone" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasLegForeRearFlesh" width="1200" height="1000" style="display:none;"></canvas>
@@ -550,6 +564,10 @@ color: #e3a6ff;
 <canvas id="canvasLegHindRearLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasLegHindRearMarking" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasLegHindRearMarking2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegHindRearAcc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegHindFrontAcc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegForeRearAcc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasLegForeFrontAcc" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasBaseTexture" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasManeColor" width="1200" height="1000" style="display:none;"></canvas>
@@ -561,11 +579,17 @@ color: #e3a6ff;
 <canvas id="canvasMouthflesh" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasMouthlineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasNeckacc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasNeckacc2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasNeckaddcolor" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasNeckaddlines" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasNeckaddcolor2" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasNeckaddlines2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSnoutAddColor" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSnoutAddLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSnoutBase" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSnoutLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSnoutMarking" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasSnoutMarking2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSpinedecColor" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSpinedecLineart" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSpinedecColor2" width="1200" height="1000" style="display:none;"></canvas>
@@ -573,6 +597,7 @@ color: #e3a6ff;
 <canvas id="canvasSpinedecColor3" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasSpinedecLineart3" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasTailacc" width="1200" height="1000" style="display:none;"></canvas>
+<canvas id="canvasTailacc2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasTaildecColor" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasTaildecColor2" width="1200" height="1000" style="display:none;"></canvas>
 <canvas id="canvasTaildecLineart" width="1200" height="1000" style="display:none;"></canvas>
@@ -617,16 +642,20 @@ color: #e3a6ff;
 <br />
 
 <div id="utilitiesPanel" align="center">
+<input 
+  type="text" 
+  id="dragonname" 
+  name="dragonname" 
+  placeholder="Name your dragon..."
+  pattern="^[a-zA-Z0-9_\-\s]+$"
+  maxlength="50">
 
+  <br />
+  <br />
+<button id="resetButton" class="utilbutton red">Reset</button>
 <button id="undoButton" class="utilbutton orange" disabled>Undo</button>
 &nbsp; &nbsp; <button id="downloadPNGButton" class="utilbutton">Download PNG</button> &nbsp; &nbsp; 
 <button id="redoButton" class="utilbutton green" disabled>Redo</button>
-<br />
-
-<button id="redrawButton" class="utilbutton" style="display:none;">Re-Draw</button>
-
-<br />
-<button id="resetButton" class="utilbutton red">Reset</button>
 <br />
 
 <select id="randomizeSelect">
@@ -695,8 +724,8 @@ color: #e3a6ff;
 <hr width="80%" />
 <br />
 
-<label for="eyemarkingStyle">Eye/face marking 1:</label>
-	<select id="eyemarkingStyle">
+<label for="eyeMarkingStyle">Eye/face marking 1:</label>
+	<select id="eyeMarkingStyle">
 	<option value="none">None</option>
 	<option value="01">Surround</option>
 	<option value="07">Overshadow</option>
@@ -720,19 +749,23 @@ color: #e3a6ff;
     <option value="18">Head dashes</option>
 	<option value="20">Head scales</option>
 	<option value="19">Under-eye scales</option>
+	<option value="23">Eyemask</option>
+	<option value="24">Skullface</option>
+	<option value="25">Blush</option>
+	<option value="26">Cheek heart</option>
 
 
 	</select>
 <div class="color-input-container">
-<input type="color" id="eyemarkingColor" value="#FFC25E">
-<input type="text" id="eyemarkingColorHex" value="#FFC25E">
+<input type="color" id="eyeMarkingColor" value="#FFC25E">
+<input type="text" id="eyeMarkingColorHex" value="#FFC25E">
 </div>	<!-- color-input-container -->	
 
 <br />
 
-<label for="eyemarkingStyle">Eye/face marking 2:</label>
-	<select id="eyemarkingStyle2" disabled>
-	<option value="none">None (coming soon)</option>
+<label for="eyeMarkingStyle2">Eye/face marking 2:</label>
+	<select id="eyeMarkingStyle2">
+	<option value="none">None</option>
 	<option value="01">Surround</option>
 	<option value="07">Overshadow</option>
 	<option value="02">Undershadow</option>
@@ -755,10 +788,15 @@ color: #e3a6ff;
     <option value="18">Head dashes</option>
 	<option value="20">Head scales</option>
 	<option value="19">Under-eye scales</option>
+	<option value="23">Eyemask</option>
+	<option value="24">Skullface</option>
+	<option value="25">Blush</option>
+	<option value="26">Cheek heart</option>
+
 	</select>
 <div class="color-input-container">
-<input type="color" id="eyemarkingColor2" value="#FFC25E">
-<input type="text" id="eyemarkingColor2Hex" value="#FFC25E">
+<input type="color" id="eyeMarkingColor2" value="#FFC25E">
+<input type="text" id="eyeMarkingColor2Hex" value="#FFC25E">
 </div>	<!-- color-input-container -->	
 
 <br />
@@ -834,10 +872,9 @@ color: #e3a6ff;
 </div>	<!-- color-input-container -->
 
 <br />
-<br />
     <label for="snoutmarkingStyle2">Snout marking 2:</label>
-	<select id="snoutmarkingStyle2" disabled>
-	<option value="none">None (coming soon)</option>
+	<select id="snoutmarkingStyle2">
+	<option value="none">None</option>
 	<option value="01">Tip fade</option>
 	<option value="02">Lower jaw</option>
 	<option value="03">Nose patch</option>
@@ -848,12 +885,11 @@ color: #e3a6ff;
     <input type="text" id="snoutmarkingColor2Hex" value="#FFC25E">
 </div>	<!-- color-input-container -->
 
-<br />
-<hr width="80%" />
-<br />
-<label for="snoutAddStyle">Snout add-on:</label>
-<select id="snoutAddStyle" disabled>
-	<option value="none">None (coming soon)</option>
+<br/>
+<label for="snoutAdd">Snout add-on:</label>
+<select id="snoutAddStyle">
+	<option value="none">None</option>
+	<option value="01">Spikescale beard</option>
 </select>
     <div class="color-input-container" >
         <input type="color" id="snoutAddColor" value="#6ABEFD">
@@ -861,8 +897,7 @@ color: #e3a6ff;
     </div>	<!-- color-input-container -->	
 
 <br />
-<hr width="80%" />
-<br />	
+
 <label for="mouthStyle">Mouth expression:</label>
 <select id="mouthStyle">
    <option value="none">Neutral</option>
@@ -888,12 +923,15 @@ color: #e3a6ff;
 	<option value="08">Lion mane</option>
 	<option value="12">Furry neck</option>
 	<option value="05">Bony fin</option>
-	<option value="11">Frill fin</option>
+	<option value="11">Mohawk frill</option>
 	<option value="06">Spikes</option>
 	<option value="07">Feathers</option>
 	<option value="09">Crest</option>
 	<option value="13">Quills</option>
 	<option value="14">Quill crown</option>
+	<option value="15">Short spikes</option>
+	<option value="16">Short fin</option>
+	<option value="17">Wavy frill</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="maneColor" value="#6ABEFD">
@@ -914,11 +952,13 @@ color: #e3a6ff;
 	<option value="09">Double forward ahoge</option>
 	<option value="10">Bouncy forward ahoge</option>
 	<option value="07">Angler lure</option>
+	<option value="11">Side parted hair</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="headtopColor" value="#6ABEFD">
         <input type="text" id="headtopColorHex" value="#6ABEFD">
     </div>	<!-- color-input-container -->
+<br />
 <br />
 <hr width="80%" />
 <br />
@@ -926,17 +966,19 @@ color: #e3a6ff;
 <select id="hornStyle">
     <option value="none">None</option>
 	<option value="01">Short hooked</option>
+	<option value="13">Long hooked</option>
 	<option value="02">Gently curved</option>
 	<option value="03">Straight n' sharp</option>
 	<option value="04">Big swoops</option>
 	<option value="05">Chargers</option>
+	<option value="09">Curved-back</option>
+	<option value="10">Curled ram</option>
 	<option value="06">Uni-horn</option>
 	<option value="07">Double uni-horn</option>
 	<option value="08">Small antlers</option>
-	<option value="09">Curved-back</option>
-	<option value="10">Curled ram</option>
     <option value="11">Big antlers</option>
     <option value="12">Pseudo-antlers</option>
+	
 </select>	
 <br />
     <div class="color-input-container" style="display:none">
@@ -945,8 +987,9 @@ color: #e3a6ff;
     </div>	<!-- color-input-container -->
 <br />
 <label for="hornAcc">Horn accessory:</label>
-	<select id="hornAcc" disabled>
-	<option value="none">None (coming soon)</option>
+	<select id="hornAcc">
+	<option value="none">None</option>
+	<option value="01">Gold cuffs</option>
 	</select>	
 <br />
 <hr width="80%" />
@@ -968,11 +1011,21 @@ color: #e3a6ff;
 	<option value="11">Perky wolfish</option>
 	<option value="12">Flappynubs</option>
     <option value="14">Cobra hood</option>
+	<option value="15">Fluffy mammalian</option>
 </select>
+
+<br />
+
+<label for="earacc">Ear accessory:</label>
+	<select id="earacc">
+	<option value="none">None</option>
+	<option value="01">Gold hoop earrings</option>
+	</select>
 
 <br />
 <hr width="80%" />
 <br />
+
 <label for="jawdecStyle">Jaw add-on (in front of ear):</label>
 <select id="jawdecStyle">
     <option value="none">None</option>
@@ -987,6 +1040,7 @@ color: #e3a6ff;
     <option value="09">Sea slug</option>
 	<option value="10">Huge fin</option>
 	<option value="11">Skulljaw</option>
+	<option value="12">Widened mouth</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="jawdecColor" value="#6ABEFD">
@@ -1007,6 +1061,7 @@ color: #e3a6ff;
     <option value="09">Sea slug</option>
 	<option value="10">Huge fin</option>
 	<option value="11">Skulljaw</option>
+	<option value="12">Widened mouth</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="jawdecColor2" value="#6ABEFD">
@@ -1017,13 +1072,13 @@ color: #e3a6ff;
 <br />
 <hr width="80%" />
 <br />
-<label for="fangStyle">Bone add-on (uses bone color):</label>
+<label for="fangStyle">Fangs/tusks (uses bone color):</label>
 <select id="fangStyle">
     <option value="none">None</option>
 	<option value="01">Upper fangs</option>
 	<option value="03">Snaggletooth</option>
 	<option value="04">Saber fangs</option>
-		<option value="02">Nose horn</option>
+	<option value="02">Nose horn</option>
 </select>		
  <br />
 <hr width="80%" />
@@ -1039,11 +1094,50 @@ color: #e3a6ff;
 	<option value="06">Thin antennae</option>
 	<option value="07">Moth antennae</option>
 	<option value="08">Starnose</option>
+	<option value="09">Feathered</option>
 </select>	
     <div class="color-input-container">
         <input type="color" id="whiskerColor" value="#6ABEFD">
         <input type="text" id="whiskerColorHex" value="#6ABEFD">
     </div>	<!-- color-input-container -->	
+
+<br />
+<hr width="80%" />
+<br />
+<label for="neckaddstyle">Neck add-on 1:</label>
+<select id="neckaddstyle">
+	<option value="none">None</option>
+	<option value="01">Side plates</option>
+	<option value="08">Fish gills</option>
+	<option value="02">Shark gills</option>
+	<option value="03">Axolotl gills</option>
+	<option value="04">Furred neck</option>
+	<option value="05">Thick mane</option>
+	<option value="06">Thin mane</option>
+	<option value="07">Lateral fin</option>
+</select>
+	<div class="color-input-container">
+		<input type="color" id="neckaddcolor" value="#6ABEFD">
+		<input type="text" id="neckaddcolorHex" value="#6ABEFD">
+	</div>	<!-- color-input-container -->
+	<br />
+<label for="neckaddstyle2">Neck add-on 2:</label>
+<select id="neckaddstyle2">
+	<option value="none">None</option>
+	<option value="01">Neck side plates</option>
+	<option value="08">Fish gills</option>
+	<option value="02">Shark gills</option>
+	<option value="03">Axolotl gills</option>
+	<option value="04">Furry neck</option>
+	<option value="05">Thick mane</option>
+	<option value="06">Thin mane</option>
+	<option value="07">Lateral fin</option>
+</select>
+	<div class="color-input-container">
+		<input type="color" id="neckaddcolor2" value="#6ABEFD">
+		<input type="text" id="neckaddcolor2Hex" value="#6ABEFD">
+	</div>	<!-- color-input-container -->
+
 
 <br />
 <hr width="80%" />
@@ -1067,7 +1161,7 @@ color: #e3a6ff;
 <br />
 <hr width="80%" />
 <br />
-<label for="headacc">Head accessory:</label>
+<label for="headacc">Head accessory 1 (behind front horn):</label>
 	<select id="headacc">
 	<option value="none">No head accessory</option>
 	<option value="01">Skull mask - white</option>
@@ -1078,8 +1172,40 @@ color: #e3a6ff;
 	<option value="06">Tucked flower</option>
 	<option value="07">Eye patch</option>
 	<option value="08">Glasses</option>
+	<option value="09">Gold halo</option>
+	<option value="10">Black halo</option>
+	<option value="13">White halo</option>
+	<option value="11">Floating flame</option>
+	<option value="12">Floating blue flame</option>
+	<option value="14">Witch hat - black</option>
+	<option value="15">Witch hat - grey</option>
+	<option value="16">Witch hat - purple</option>
+	
 	</select>
 <br />
+<label for="headacc2">Head accessory 2 (above both horns):</label>
+	<select id="headacc2">
+	<option value="none">No head accessory</option>
+	<option value="01">Skull mask - white</option>
+	<option value="02">Skull mask - black</option>
+	<option value="03">Crown - gold</option>
+	<option value="04">Crown - black</option>
+	<option value="05">Bridle</option>
+	<option value="06">Tucked flower</option>
+	<option value="07">Eye patch</option>
+	<option value="08">Glasses</option>
+	<option value="09">Gold halo</option>
+	<option value="10">Black halo</option>
+	<option value="13">White halo</option>
+	<option value="11">Floating flame</option>
+	<option value="12">Floating blue flame</option>
+	<option value="14">Witch hat - black</option>
+	<option value="15">Witch hat - grey</option>
+	<option value="16">Witch hat - purple</option>
+	
+	</select>
+<br />
+<br/>
 <hr width="80%" />
 <br />
 <label for="neckacc">Neck accessory:</label>
@@ -1098,11 +1224,28 @@ color: #e3a6ff;
 	<option value="11">Leather pouch on string</option>
 	<option value="12">Lots of gold jewelry</option>
 	</select>
+
+<label for="neckacc2">Neck accessory 2:</label>
+	<select id="neckacc2">
+	<option value="none">No neck accessory</option>
+	<option value="01">Brown leather collar</option>
+	<option value="02">Black leather collar</option>
+	<option value="03">Black leather collar - spiked</option>
+	<option value="04">Black leather collar - clawed</option>
+	<option value="05">Chain collar</option>
+	<option value="06">Gold metal band</option>
+	<option value="10">Gold pendant necklace</option>
+	<option value="07">Scarf - white</option>
+	<option value="08">Scarf - black</option>
+	<option value="09">Scarf - red</option>
+	<option value="11">Leather pouch on string</option>
+	<option value="12">Lots of gold jewelry</option>
+	</select>	
 </div> <!-- section1 -->
 
 <div id="section2" style="display:none">
 
-<label for="baseColor">Base Color:</label>
+<label for="baseColor">Base color:</label>
     <div class="color-input-container">
         <input type="color" id="baseColor" value="#FFFDF0">
         <input type="text" id="baseColorHex" value="#FFFDF0">
@@ -1111,8 +1254,8 @@ color: #e3a6ff;
 
 <label for="baseTexture">Base texture:</label>
 <select id="baseTexture">
-    <option value="none">Smooth skin</option>
-	<option value="01">Leathery skin</option>
+    <option value="none">Smooth</option>
+	<option value="01">Leathery</option>
 	<option value="02">Round scales</option>
 	<option value="04">Sharp scales</option>
 	<option value="03">Fish scales</option>
@@ -1161,11 +1304,12 @@ color: #e3a6ff;
 <label for="spinedecStyle">Torso add-on:</label>
 <select id="spinedecStyle">
     <option value="none">None</option>
-	<option value="01">Bony fish fin</option>
+	<option value="04">Spike ridge</option>
+	<option value="13">Fin ridge</option>
 	<option value="02">Fur ridge</option>
 	<option value="03">Feather ridge</option>
-	<option value="04">Spike ridge</option>
-	<option value="05">Soft frill</option>
+	<option value="05">Frill ridge</option>
+	<option value="01">Bony fish dorsal fin</option>
 	<option value="06">Shark dorsal fin</option>
 	<option value="07">Featherquill dorsal fin</option>
 	<option value="08">Back plates - square</option>
@@ -1173,6 +1317,7 @@ color: #e3a6ff;
 	<option value="10">Belly divider stripe</option>
 	<option value="11">Neck side plates</option>
 	<option value="12">Fullbody side plates</option>
+	<option value="14">Lionfish quills</option>
 </select>
   <div class="color-input-container">
         <input type="color" id="spinedecColor" value="#6ABEFD">
@@ -1183,18 +1328,20 @@ color: #e3a6ff;
 <label for="spinedecStyle2">Torso add-on 2:</label>
 <select id="spinedecStyle2">
     <option value="none">None</option>
-	<option value="01">Bony fish fin</option>
+	<option value="04">Spike ridge</option>
+	<option value="13">Fin ridge</option>
 	<option value="02">Fur ridge</option>
 	<option value="03">Feather ridge</option>
-	<option value="04">Spike ridge</option>
-	<option value="05">Soft frill</option>
+	<option value="05">Frill ridge</option>
+	<option value="01">Bony fish dorsal fin</option>
 	<option value="06">Shark dorsal fin</option>
 	<option value="07">Featherquill dorsal fin</option>
 	<option value="08">Back plates - square</option>
 	<option value="09">Back plates - sharp</option>
-	<option value="10">Belly divider scutes</option>
+	<option value="10">Belly divider stripe</option>
 	<option value="11">Neck side plates</option>
 	<option value="12">Fullbody side plates</option>
+	<option value="14">Lionfish quills</option>
 </select>
   <div class="color-input-container">
         <input type="color" id="spinedecColor2" value="#6ABEFD">
@@ -1205,11 +1352,12 @@ color: #e3a6ff;
 <label for="spinedecStyle3">Torso add-on 3:</label>
 <select id="spinedecStyle3">
     <option value="none">None</option>
-	<option value="01">Bony fish fin</option>
+	<option value="04">Spike ridge</option>
+	<option value="13">Fin ridge</option>
 	<option value="02">Fur ridge</option>
 	<option value="03">Feather ridge</option>
-	<option value="04">Spike ridge</option>
-	<option value="05">Soft frill</option>
+	<option value="05">Frill ridge</option>
+	<option value="01">Bony fish dorsal fin</option>
 	<option value="06">Shark dorsal fin</option>
 	<option value="07">Featherquill dorsal fin</option>
 	<option value="08">Back plates - square</option>
@@ -1217,6 +1365,7 @@ color: #e3a6ff;
 	<option value="10">Belly divider stripe</option>
 	<option value="11">Neck side plates</option>
 	<option value="12">Fullbody side plates</option>
+	<option value="14">Lionfish quills</option>
 </select>
   <div class="color-input-container">
         <input type="color" id="spinedecColor3" value="#6ABEFD">
@@ -1249,8 +1398,10 @@ color: #e3a6ff;
 	<option value="41">Inner glow</option>
 	<option value="34">Alternating stripes A</option>
 	<option value="35">Alternating stripes B</option>
-	<option value="36">Gills - Axolotl</option>
-	<option value="37">Gills - Shark</option>
+	<option value="42">Jagged stripes</option>
+	<option value="43">Waterlight ripples</option>
+	<option value="44">Warble mackerel</option>
+	<option value="45">Warble mackerel outline</option>
 </select>
 <div class="color-input-container">
     <input type="color" id="marking1Color" value="#30537E">
@@ -1280,8 +1431,10 @@ color: #e3a6ff;
 	<option value="41">Inner glow</option>
 	<option value="34">Alternating stripes A</option>
 	<option value="35">Alternating stripes B</option>
-	<option value="36">Gills - Axolotl</option>
-	<option value="37">Gills - Shark</option>
+	<option value="42">Jagged stripes</option>
+	<option value="43">Waterlight ripples</option>
+	<option value="44">Warble mackerel</option>
+	<option value="45">Warble mackerel outline</option>
 </select>
 <div class="color-input-container">
     <input type="color" id="marking2Color" value="#30537E">
@@ -1311,8 +1464,10 @@ color: #e3a6ff;
 	<option value="41">Inner glow</option>
 	<option value="34">Alternating stripes A</option>
 	<option value="35">Alternating stripes B</option>
-	<option value="36">Gills - Axolotl</option>
-	<option value="37">Gills - Shark</option>
+	<option value="42">Jagged stripes</option>
+	<option value="43">Waterlight ripples</option>
+	<option value="44">Warble mackerel</option>
+	<option value="45">Warble mackerel outline</option>
 </select>
 <div class="color-input-container">
     <input type="color" id="marking3Color" value="#30537E">
@@ -1321,7 +1476,7 @@ color: #e3a6ff;
 <br />
 <hr width="80%" />
 <br />	
-<label for="torsoacc">Torso accessory 1 (in front of wing):</label>
+<label for="torsoacc">Torso accessory 1 (behind foreleg):</label>
 	<select id="torsoacc">
 	<option value="none">No torso accessory</option>
 	<option value="01">Leather harness</option>
@@ -1329,9 +1484,11 @@ color: #e3a6ff;
 	<option value="03">Adventuring backpack</option>
 	<option value="04">Saddle</option>
 	<option value="05">Draped blanket</option>
+	<option value="06">Loincloth</option>
+	<option value="07">Cloth waist-wrap</option>
 	</select>
 
-<label for="torsoacc2">Torso accessory 2 (behind wing):</label>
+<label for="torsoacc2">Torso accessory 2 (above foreleg):</label>
 	<select id="torsoacc2">
 	<option value="none">No torso accessory</option>
 	<option value="01">Leather harness</option>
@@ -1339,6 +1496,8 @@ color: #e3a6ff;
 	<option value="03">Adventuring backpack</option>
 	<option value="04">Saddle</option>
 	<option value="05">Draped blanket</option>
+	<option value="06">Loincloth</option>
+	<option value="07">Cloth waist-wrap</option>
 	</select>
 	
 </div><!-- section2 -->
@@ -1358,6 +1517,7 @@ color: #e3a6ff;
 	<option value="03">Flipperfin</option>
 	<option value="06">Raptor arms</option>
 	<option value="08">Stompy squamate</option>
+	<option value="09">Equine hooves</option>
 </select>	
 <br />
 <br />	
@@ -1410,8 +1570,9 @@ color: #e3a6ff;
 	<option value="09">Dip</option>
 	<option value="11">Shoulders</option>
 	<option value="12">Underarms</option>
-
-	
+	<option value="13">Shoulder scale cluster</option>
+	<option value="14">Shoulder skullspots</option>
+	<option value="15">Jagged stripes</option>
 </select>
 <div class="color-input-container">
     <input type="color" id="forelegmarkingColor" value="#FFFFFF">
@@ -1435,6 +1596,9 @@ color: #e3a6ff;
 	<option value="09">Dip</option>
 	<option value="11">Shoulders</option>
 	<option value="12">Underarms</option>
+	<option value="13">Shoulder scale cluster</option>
+	<option value="14">Shoulder skullspots</option>
+	<option value="15">Jagged stripes</option>
 	
 </select>
 <div class="color-input-container">
@@ -1445,20 +1609,22 @@ color: #e3a6ff;
 <hr width="80%" />
 <br />
 <label for="forelegacc">Foreleg accessory 1:</label>
-<select id="forelegacc" disabled>
-    <option value="none">None (coming soon)</option>
-	<option value="01" disabled>Gold bracelet</option>
-	<option value="02" disabled>Gold rings</option>
-	<option value="03" disabled>Manacle</option>
+<select id="forelegacc">
+    <option value="none">None</option>
+	<option value="01">Gold bracelets</option>
+	<option value="02">Chain manacle</option>
+	<option value="03">Gold rings</option>
+	<option value="04">Wrapped linen</option>
 </select>
 <br />
 <br />
 <label for="forelegacc2">Foreleg accessory 2:</label>
-<select id="forelegacc2" disabled>
-    <option value="none">None (coming soon)</option>
-	<option value="01" disabled>Gold bracelet</option>
-	<option value="02" disabled>Gold rings</option>
-	<option value="03" disabled>Manacle</option>
+<select id="forelegacc2">
+    <option value="none">None</option>
+	<option value="01">Gold bracelets</option>
+	<option value="02">Chain manacle</option>
+	<option value="03">Gold rings</option>
+	<option value="04">Wrapped linen</option>
 </select>
 <br />
 <hr width="80%" />
@@ -1524,6 +1690,9 @@ color: #e3a6ff;
 	<option value="03">Swirls</option>
 	<option value="05">Skele</option>
 	<option value="07">Bars & dots</option>
+	<option value="08">Hip sun</option>
+	<option value="09">Hip skulls</option>
+	<option value="10">Hip scale cluster</option>
 	
 </select>
 <div class="color-input-container">
@@ -1542,6 +1711,9 @@ color: #e3a6ff;
 	<option value="03">Swirls</option>
 	<option value="05">Skele</option>
 	<option value="07">Bars & dots</option>
+	<option value="08">Hip sun</option>
+	<option value="09">Hip skulls</option>
+	<option value="10">Hip scale cluster</option>
 	
 </select>
 <div class="color-input-container">
@@ -1553,13 +1725,17 @@ color: #e3a6ff;
 <br />
 
 <label for="hindlegacc">Hind leg accessory:</label>
-<select id="hindlegacc" disabled>
-    <option value="none">None (coming soon)</option>
+<select id="hindlegacc">
+    <option value="none">None</option>
+	<option value="01">Gold anklets</option>
+	<option value="02">Black footies</option>
 </select>
 
 <label for="hindlegacc2">Hind leg accessory 2:</label>
-<select id="hindlegacc2" disabled>
-    <option value="none">None (coming soon)</option>
+<select id="hindlegacc2">
+    <option value="none">None</option>
+	<option value="01">Gold anklets</option>
+	<option value="02">Black footies</option>
 </select>
 
 
@@ -1585,8 +1761,9 @@ color: #e3a6ff;
 		<option value="05">Feathered - mini</option>
 	    <option value="10">Dragonfly</option>
 		<option value="11">Butterfly</option> 
-        <option value="15" style="visibility: hidden;">Ornamental swoop</option>
-        <option value="16" style="visibility: hidden;">Chibi floating</option>
+        <option value="15">Ornamental swoop</option>
+        <option value="16">Chibi floating</option>
+		<option value="17">Magic plasmafire</option>
 </select>
 <br />
 <hr width="80%" />
@@ -1672,8 +1849,25 @@ color: #e3a6ff;
 <input type="color" id="wingmarkingventralColor2" value="#FFFFFF">
 <input type="text" id="wingmarkingventralColor2Hex" value="#FFFFFF">
 </div>	<!-- color-input-container -->			
-	
 
+<br />
+<hr width="80%" />
+<br />
+<label for="wingacc">Wing accessory:</label>
+<select id="wingacc">
+<option value="none">None</option>
+<option value="01">Gold hoop piercings</option>
+<option value="02">Strings</option>
+<option value="03">Stringed bones</option>
+</select>
+<br />
+<label for="wingacc2" style="display: none;">Wing accessory 2:</label>
+<select id="wingacc2" style="display: none;">
+<option value="none">None</option>
+<option value="01">Gold hoop piercings</option>
+<option value="02">Strings</option>
+<option value="03">Stringed bones</option>
+</select>
 </div><!-- section4 -->
 	
 <div id="section5" style="display:none">	
@@ -1711,6 +1905,7 @@ color: #e3a6ff;
     <option value="27">Morningstar tip</option>
     <option value="28">Paddle tip</option>
     <option value="29">Bident tip</option>
+	<option value="31">Double spikes</option>
 
 </select>
 <div class="color-input-container">
@@ -1752,6 +1947,7 @@ color: #e3a6ff;
     <option value="27">Morningstar tip</option>
     <option value="28">Paddle tip</option>
     <option value="29">Bident tip</option>
+	<option value="31">Double spikes</option>	
 </select>
 <div class="color-input-container">
 <input type="color" id="taildecColor2" value="#FDCD73">
@@ -1772,6 +1968,8 @@ color: #e3a6ff;
 	<option value="07">Mackerel stripes</option>
 	<option value="06">Side stripe</option>
 	<option value="03">Icing</option>
+	<option value="08">Faded striped tip</option>
+	<option value="09">Rosette dots</option>
 </select>
 <div class="color-input-container">
 <input type="color" id="tailmarkingColor" value="#FFFFFF">
@@ -1788,6 +1986,8 @@ color: #e3a6ff;
 	<option value="07">Mackerel stripes</option>
 	<option value="06">Side stripe</option>
 	<option value="03">Icing</option>
+	<option value="08">Faded striped tip</option>
+	<option value="09">Rosette dots</option>
 </select>
 <div class="color-input-container">
 <input type="color" id="tailmarking2Color" value="#FFFFFF">
@@ -1796,17 +1996,29 @@ color: #e3a6ff;
 <br />
 <hr width="80%" />
 <br />
-<label for="tailacc">Tail accessory:</label>
+<label for="tailacc">Tail accessory 1 (above tail decor):</label>
 	<select id="tailacc">
 	<option value="none">No tail accessory</option>
 	<option value="01">Gold metal band</option>
 	<option value="02">Multiple gold bands</option>
 	<option value="03">Leather belts</option>
 	<option value="04">Leather bags</option>	
+	<option value="05">Spiked black belts</option>
 	</select>
-	
+
+<br />
+<label for="tailacc2">Tail accessory 2 (below tail decor):</label>
+	<select id="tailacc2">
+	<option value="none">No tail accessory</option>
+	<option value="01">Gold metal band</option>
+	<option value="02">Multiple gold bands</option>
+	<option value="03">Leather belts</option>
+	<option value="04">Leather bags</option>
+	<option value="05">Spiked black belts</option>	
+	</select>	
 </div><!-- section5 -->	
 </div><!-- optionscontainer -->
+<br />
 <div class="preset-row">
   <button id="exportJSONButton" class="utilbutton">Export Settings File</button>
   <label for="importJSON" class="fakeButton">Import Settings File</label>
@@ -1816,18 +2028,25 @@ color: #e3a6ff;
 <option value="" selected disabled>Choose a Preset Dragon</option>
 <option value="default">Default</option>
 <option value="imperial">Imperial Red-Gold Lung</option>
-<option value="skywyvern">Feathered Quad-Wing Wyvern</option>
-<option value="quetz">Jungle Amphipthere - Quetzalcoatl</option>
-<option value="apep">Desert River-Serpent - Apep</option>
+<option value="skywyvern">Feathered Quad-Wing</option>
+<option value="quetz">Jungle Amphipthere</option>
+<option value="apep">Desert River-Serpent</option>
+<option value="antlerwolf">Forest Wolf-Dragon</option>
+<option value="seasnake">Sea-Snake</option>
+<option value="swampknucker">Swamp Knucker</option>
+<option value="venomwyvern">Venom the Toxic Wyvern</option>
 <option value="arkus">Arkus the Storm Dragon</option>
 <option value="arashi">Arashi the Wolf-Dragon</option>
 <option value="" disabled>--- Offbrand Fan Dragons ----</option>
 <option value="haku">Haku</option>
+<option value="sisu">Sisu</option>
 <option value="nightfury">Night Fury</option>
 <option value="lightfury">Light Fury</option>
 <option value="spyro">Spyro</option>
 <option value="cynder">Cynder</option>
 <option value="pernese">Pernese Copper</option>
+<option value="temeraire">Temeraire</option>
+<option value="lilylongwing">Lily the Longwing</option>
 <option value="sandwing">SandWing</option>
 <option value="skywing">SkyWing</option>
 <option value="icewing">IceWing</option>
@@ -1838,6 +2057,8 @@ color: #e3a6ff;
 <option value="hivewing">HiveWing</option>
 <option value="silkwing">SilkWing</option>
 <option value="leafwing">LeafWing</option>
+
+
 </select>
 
   <button id="loadpresetButton" class="utilbutton yellow" disabled>Load Preset</button>

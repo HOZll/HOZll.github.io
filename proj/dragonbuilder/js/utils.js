@@ -226,11 +226,11 @@ DragonBuilder.validateLayers = function () {
       console.warn("Unknown z-group:", layer.z);
     }
 
-    // --- Order check ---
+    // // --- Order check ---
 
-    if (typeof layer.order !== "number") {
-      console.warn("Missing numeric order value");
-    }
+    // if (typeof layer.order !== "number") {
+    //   console.warn("Missing numeric order value");
+    // }
 
     console.groupEnd();
   }
