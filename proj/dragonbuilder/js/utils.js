@@ -315,3 +315,139 @@ DragonBuilder.validateAll = function () {
   DragonBuilder.validateLayerLinks();
 
 };
+
+
+// Clear Functions
+
+DragonBuilder.clearGroups = {
+  accessories: [
+    "headacc",
+    "headacc2",
+    "neckacc",
+    "neckacc2",
+    "torsoacc",
+    "torsoacc2",
+    "tailacc",
+    "tailacc2",
+    "hornAcc",
+    "forelegacc",
+    "forelegacc2",
+    "hindlegacc",
+    "hindlegacc2",
+    "wingacc"
+  ],
+  markings: [
+    "marking1Style",
+    "marking2Style",
+    "marking3Style",
+    "snoutmarkingStyle",
+    "snoutmarkingStyle2",
+    "eyeMarkingStyle",
+    "eyeMarkingStyle2",
+    "forelegmarkingStyle",
+    "forelegmarkingStyle2",
+    "hindlegmarkingStyle",
+    "hindlegmarkingStyle2",
+    "tailmarkingStyle",
+    "tailmarking2Style",
+    "wingmarkingdorsalStyle",
+    "wingmarkingdorsalStyle2",
+    "wingmarkingventralStyle",
+    "wingmarkingventralStyle2"
+  ]
+};
+
+DragonBuilder.sanitizeDragonName = function (value) {
+  return String(value ?? "")
+    .replace(/[^a-zA-Z0-9_\-\s]/g, "")
+    .trim()
+    .substring(0, 50);
+};
+
+DragonBuilder.clearInputs = async function (inputNames) {
+  const inputs = DragonBuilder.inputs;
+  if (!inputs) {
+    console.warn("clearInputs failed: inputs not found");
+    return;
+  }
+
+  const state = {};
+
+  inputNames.forEach(name => {
+    const el = inputs[name];
+
+    if (!el) {
+      console.warn(`clearInputs: input "${name}" not found (check spelling/case).`);
+      return;
+    }
+
+    const hasNone = Array.from(el.options || []).some(opt => opt.value === "none");
+    if (!hasNone) {
+      console.warn(`clearInputs: "${name}" has no "none" option, skipping.`);
+      return;
+    }
+
+    state[name] = "none";
+  });
+
+  if (!Object.keys(state).length) return;
+
+  await DragonBuilder.applyState(state);
+};
+
+DragonBuilder.clearAccessories = function () {
+  return DragonBuilder.clearInputs(DragonBuilder.clearGroups.accessories);
+};
+
+DragonBuilder.clearMarkings = function () {
+  return DragonBuilder.clearInputs(DragonBuilder.clearGroups.markings);
+};
+
+// APPLY STATE  (the ONLY definition; delete the other one)
+
+DragonBuilder.applyState = async function (state, options = {}) {
+  const {
+    pushHistory = true,
+    redraw = true
+  } = options;
+
+  const inputs = DragonBuilder.inputs;
+  const changedInputs = [];
+
+  // Dragon name lives outside the registered inputs
+  if ("dragonname" in state) {
+    const nameEl = document.getElementById("dragonname");
+    if (nameEl) nameEl.value = DragonBuilder.sanitizeDragonName(state.dragonname);
+  }
+
+  // Set all values first
+  for (const [key, value] of Object.entries(state)) {
+    if (key === "dragonname") continue;
+
+    const input = inputs[key];
+    if (!input) continue; // e.g. "...Hex" keys with no matching input
+
+    const current = input.type === "checkbox" ? input.checked : input.value;
+    if (current === value) continue;
+
+    if (input.type === "checkbox") {
+      input.checked = value;
+    } else {
+      input.value = value;
+    }
+
+    changedInputs.push(key);
+  }
+
+  // Then run the input rules once, with every new value in place
+  DragonBuilder.applyInputRules?.();
+
+  // Same redraw path the live listeners use
+  if (redraw && changedInputs.length) {
+    await DragonBuilder.redrawFromInputs(changedInputs);
+  }
+
+  if (pushHistory && changedInputs.length) {
+    DragonBuilder.pushHistory?.();
+  }
+};

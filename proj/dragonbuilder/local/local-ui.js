@@ -576,7 +576,9 @@
         } else {
           const nameInput = document.getElementById('dragonname');
           const rawName = nameInput ? nameInput.value : '';
-          const cleanName = rawName.replace(/[^a-zA-Z0-9 \-_]/g, '').trim();
+          const cleanName = db.sanitizeDragonName
+            ? db.sanitizeDragonName(rawName)
+            : rawName.replace(/[^a-zA-Z0-9 \-_]/g, '').trim();
           const link = document.createElement('a');
           link.href = url;
           link.download = cleanName ? `${cleanName}.png` : 'dragon.png';

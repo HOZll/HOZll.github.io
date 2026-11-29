@@ -444,7 +444,7 @@ color: #e3a6ff;
   cursor: pointer;
 }
 </style>
-<link rel="stylesheet" href="/proj/dragonbuilder/local/local-ui.css?v=mw2448zm">
+<link rel="stylesheet" href="/proj/dragonbuilder/local/local-ui.css?v=mx24ewdp">
 <script src="/proj/dragonbuilder/js/core.js"></script>
 <script src="/proj/dragonbuilder/js/utils.js"></script>
 <script src="/proj/dragonbuilder/js/layers.js"></script>
@@ -455,8 +455,8 @@ color: #e3a6ff;
 <script src="/proj/dragonbuilder/js/listeners.js"></script>
 <script src="/proj/dragonbuilder/js/init.js"></script>
 <script src="/proj/dragonbuilder/js/randomize.js"></script>
-<script src="/proj/dragonbuilder/local/i18n.js?v=mw2448zm"></script>
-<script src="/proj/dragonbuilder/local/local-ui.js?v=mw2448zm"></script>
+<script src="/proj/dragonbuilder/local/i18n.js?v=mx24ewdp"></script>
+<script src="/proj/dragonbuilder/local/local-ui.js?v=mx24ewdp"></script>
 </head>
 <body>
 <div class="local-shell">
@@ -651,8 +651,7 @@ color: #e3a6ff;
   maxlength="50">
 
   <br />
-  <br />
-<button id="resetButton" class="utilbutton red">Reset</button>
+
 <button id="undoButton" class="utilbutton orange" disabled>Undo</button>
 &nbsp; &nbsp; <button id="downloadPNGButton" class="utilbutton">Download PNG</button> &nbsp; &nbsp; 
 <button id="redoButton" class="utilbutton green" disabled>Redo</button>
@@ -660,15 +659,19 @@ color: #e3a6ff;
 
 <select id="randomizeSelect">
 <option value="" selected disabled>Choose How to Randomize</option>
-<option value="all">Randomize All</option>
-<option value="traits">Randomize Traits</option>
-<option value="colors">Randomize Colors</option>
-<option value="markings">Randomize Markings</option>
+<option value="all">Randomize Everything</option>
+<option value="traitscolors">Randomize All Traits & Colors</option>
+<option value="traits">Randomize All Traits</option>
+<option value="colors">Randomize All Colors</option>
+<option value="markings">Randomize Marking Styles</option>
 <option value="accessories">Randomize Accessories</option>
 </select>
 
 <button id="randomizeButton" class="utilbutton yellow" disabled>Randomize</button>
-
+<br />
+<button id="resetButton" class="utilbutton red">Reset Everything</button> 
+<button id="clearAccButton" class="utilbutton orange">Clear Accessories</button>
+<button id="clearMarkingsButton" class="utilbutton orange">Clear Markings</button>
 
 </div><!-- utilitiesPanel -->
 
@@ -890,6 +893,7 @@ color: #e3a6ff;
 <select id="snoutAddStyle">
 	<option value="none">None</option>
 	<option value="01">Spikescale beard</option>
+	<option value="02">Goatee</option>
 </select>
     <div class="color-input-container" >
         <input type="color" id="snoutAddColor" value="#6ABEFD">
@@ -920,18 +924,21 @@ color: #e3a6ff;
 	<option value="02">Medium wavy fur</option>
 	<option value="04">Long wispy fur</option>
 	<option value="10">Forward floofy fur</option>
+	<option value="18">Wild fluffy fur</option>
+	<option value="19">Windswept fur</option>
+	<option value="20">Tied-back fur</option>
 	<option value="08">Lion mane</option>
 	<option value="12">Furry neck</option>
-	<option value="05">Bony fin</option>
-	<option value="11">Mohawk frill</option>
-	<option value="06">Spikes</option>
-	<option value="07">Feathers</option>
-	<option value="09">Crest</option>
+	<option value="16">Short fish fin</option>
+	<option value="05">Big fish fin</option>
+	<option value="11">Short fish frill</option>
+	<option value="17">Wavy fish frill</option>
+	<option value="15">Short spikes</option>
+	<option value="06">Big spikes</option>
+	<option value="07">Feather crest</option>
+	<option value="09">Wavy bone crest</option>
 	<option value="13">Quills</option>
 	<option value="14">Quill crown</option>
-	<option value="15">Short spikes</option>
-	<option value="16">Short fin</option>
-	<option value="17">Wavy frill</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="maneColor" value="#6ABEFD">
@@ -951,8 +958,9 @@ color: #e3a6ff;
 	<option value="08">Upward ahoge</option>
 	<option value="09">Double forward ahoge</option>
 	<option value="10">Bouncy forward ahoge</option>
+	<option value="11">Side parted hair bangs</option>
+	<option value="12">Messy hair bangs</option>
 	<option value="07">Angler lure</option>
-	<option value="11">Side parted hair</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="headtopColor" value="#6ABEFD">
@@ -973,12 +981,13 @@ color: #e3a6ff;
 	<option value="05">Chargers</option>
 	<option value="09">Curved-back</option>
 	<option value="10">Curled ram</option>
+	<option value="14">Forward arched</option>
 	<option value="06">Uni-horn</option>
 	<option value="07">Double uni-horn</option>
-	<option value="08">Small antlers</option>
-    <option value="11">Big antlers</option>
+	<option value="08">Curly antlers</option>
+	<option value="15">Short rounded antlers</option>
+    <option value="11">Big forward antlers</option>
     <option value="12">Pseudo-antlers</option>
-	
 </select>	
 <br />
     <div class="color-input-container" style="display:none">
@@ -1003,7 +1012,7 @@ color: #e3a6ff;
 	<option value="13">Small points</option>
 	<option value="03">Kittywolf</option>
 	<option value="04">Fin</option>
-	<option value="05">Feathers</option>
+	<option value="05">Feathery</option>
 	<option value="06">Winged</option>
 	<option value="07">Alien headknobs</option>
 	<option value="08">Gecko slit</option>
@@ -1012,6 +1021,10 @@ color: #e3a6ff;
 	<option value="12">Flappynubs</option>
     <option value="14">Cobra hood</option>
 	<option value="15">Fluffy mammalian</option>
+	<option value="16">Quilled</option>
+	<option value="17">Ridged</option>
+	<option value="18">Super-long</option>
+	<option value="19">Chunky feathers</option>
 </select>
 
 <br />
@@ -1041,6 +1054,7 @@ color: #e3a6ff;
 	<option value="10">Huge fin</option>
 	<option value="11">Skulljaw</option>
 	<option value="12">Widened mouth</option>
+	<option value="13">Scalespikes</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="jawdecColor" value="#6ABEFD">
@@ -1062,6 +1076,7 @@ color: #e3a6ff;
 	<option value="10">Huge fin</option>
 	<option value="11">Skulljaw</option>
 	<option value="12">Widened mouth</option>
+	<option value="13">Scalespikes</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="jawdecColor2" value="#6ABEFD">
@@ -1115,6 +1130,7 @@ color: #e3a6ff;
 	<option value="05">Thick mane</option>
 	<option value="06">Thin mane</option>
 	<option value="07">Lateral fin</option>
+	<option value="09">Dewlap</option>
 </select>
 	<div class="color-input-container">
 		<input type="color" id="neckaddcolor" value="#6ABEFD">
@@ -1132,6 +1148,7 @@ color: #e3a6ff;
 	<option value="05">Thick mane</option>
 	<option value="06">Thin mane</option>
 	<option value="07">Lateral fin</option>
+	<option value="09">Dewlap</option>
 </select>
 	<div class="color-input-container">
 		<input type="color" id="neckaddcolor2" value="#6ABEFD">
@@ -1180,7 +1197,8 @@ color: #e3a6ff;
 	<option value="14">Witch hat - black</option>
 	<option value="15">Witch hat - grey</option>
 	<option value="16">Witch hat - purple</option>
-	
+	<option value="17">Cloth cap - white</option>
+	<option value="18">Cloth cap - black</option>
 	</select>
 <br />
 <label for="headacc2">Head accessory 2 (above both horns):</label>
@@ -1202,43 +1220,51 @@ color: #e3a6ff;
 	<option value="14">Witch hat - black</option>
 	<option value="15">Witch hat - grey</option>
 	<option value="16">Witch hat - purple</option>
-	
+	<option value="17">Cloth cap - white</option>
+	<option value="18">Cloth cap - black</option>
 	</select>
 <br />
 <br/>
 <hr width="80%" />
 <br />
-<label for="neckacc">Neck accessory:</label>
+<label for="neckacc">Neck accessory (above foreleg):</label>
 	<select id="neckacc">
 	<option value="none">No neck accessory</option>
 	<option value="01">Brown leather collar</option>
 	<option value="02">Black leather collar</option>
 	<option value="03">Black leather collar - spiked</option>
 	<option value="04">Black leather collar - clawed</option>
-	<option value="05">Chain collar</option>
+	<option value="05">Broken chain collar</option>
+	<option value="15">Chain necklace</option>
 	<option value="06">Gold metal band</option>
 	<option value="10">Gold pendant necklace</option>
 	<option value="07">Scarf - white</option>
 	<option value="08">Scarf - black</option>
 	<option value="09">Scarf - red</option>
-	<option value="11">Leather pouch on string</option>
+	<option value="13">Leather cord</option>
+	<option value="14">Teeth on cord</option>
+	<option value="11">Leather pouch on cord</option>
 	<option value="12">Lots of gold jewelry</option>
+	
 	</select>
 
-<label for="neckacc2">Neck accessory 2:</label>
+<label for="neckacc2">Neck accessory 2 (behind foreleg):</label>
 	<select id="neckacc2">
 	<option value="none">No neck accessory</option>
 	<option value="01">Brown leather collar</option>
 	<option value="02">Black leather collar</option>
 	<option value="03">Black leather collar - spiked</option>
 	<option value="04">Black leather collar - clawed</option>
-	<option value="05">Chain collar</option>
+	<option value="05">Broken chain collar</option>
+	<option value="15">Chain necklace</option>
 	<option value="06">Gold metal band</option>
 	<option value="10">Gold pendant necklace</option>
 	<option value="07">Scarf - white</option>
 	<option value="08">Scarf - black</option>
 	<option value="09">Scarf - red</option>
-	<option value="11">Leather pouch on string</option>
+	<option value="13">Leather cord</option>
+	<option value="14">Teeth on cord</option>
+	<option value="11">Leather pouch on cord</option>
 	<option value="12">Lots of gold jewelry</option>
 	</select>	
 </div> <!-- section1 -->
@@ -1391,6 +1417,7 @@ color: #e3a6ff;
 	<option value="29">Side arrows</option>
 	<option value="25">Side scales</option>
 	<option value="31">Side dots</option>
+	<option value="46">Side crescents</option>
 	<option value="21">Frosting</option>
 	<option value="32">Soft Marbling</option>
 	<option value="33">Lightning</option>
@@ -1402,6 +1429,7 @@ color: #e3a6ff;
 	<option value="43">Waterlight ripples</option>
 	<option value="44">Warble mackerel</option>
 	<option value="45">Warble mackerel outline</option>
+	
 </select>
 <div class="color-input-container">
     <input type="color" id="marking1Color" value="#30537E">
@@ -1424,6 +1452,7 @@ color: #e3a6ff;
 	<option value="29">Side arrows</option>
 	<option value="25">Side scales</option>
 	<option value="31">Side dots</option>
+	<option value="46">Side crescents</option>
 	<option value="21">Frosting</option>
 	<option value="32">Soft Marbling</option>
 	<option value="33">Lightning</option>
@@ -1457,6 +1486,7 @@ color: #e3a6ff;
 	<option value="29">Side arrows</option>
 	<option value="25">Side scales</option>
 	<option value="31">Side dots</option>
+	<option value="46">Side crescents</option>
 	<option value="21">Frosting</option>
 	<option value="32">Soft Marbling</option>
 	<option value="33">Lightning</option>
@@ -1530,6 +1560,7 @@ color: #e3a6ff;
 	<option value="03">Feathers</option>
 	<option value="04">Lower leg scutes</option>
     <option value="06">Frontal plating</option>
+	<option value="07">Shoulder flare</option>
 </select>
     <div class="color-input-container">
         <input type="color" id="forelegdecColor" value="#6ABEFD">
@@ -1905,8 +1936,9 @@ color: #e3a6ff;
     <option value="27">Morningstar tip</option>
     <option value="28">Paddle tip</option>
     <option value="29">Bident tip</option>
-	<option value="31">Double spikes</option>
-
+	<option value="31">Double gator spikes</option>	
+	<option value="32">Chunky spike ridge</option>	
+	<option value="33">Heart-fin</option>	
 </select>
 <div class="color-input-container">
 <input type="color" id="taildecColor" value="#FDCD73">
@@ -1947,7 +1979,9 @@ color: #e3a6ff;
     <option value="27">Morningstar tip</option>
     <option value="28">Paddle tip</option>
     <option value="29">Bident tip</option>
-	<option value="31">Double spikes</option>	
+	<option value="31">Double gator spikes</option>	
+	<option value="32">Chunky spike ridge</option>	
+	<option value="33">Heart-fin</option>	
 </select>
 <div class="color-input-container">
 <input type="color" id="taildecColor2" value="#FDCD73">
@@ -1970,6 +2004,7 @@ color: #e3a6ff;
 	<option value="03">Icing</option>
 	<option value="08">Faded striped tip</option>
 	<option value="09">Rosette dots</option>
+	<option value="10">Dorsal fade</option>
 </select>
 <div class="color-input-container">
 <input type="color" id="tailmarkingColor" value="#FFFFFF">
@@ -1988,6 +2023,7 @@ color: #e3a6ff;
 	<option value="03">Icing</option>
 	<option value="08">Faded striped tip</option>
 	<option value="09">Rosette dots</option>
+	<option value="10">Dorsal fade</option>
 </select>
 <div class="color-input-container">
 <input type="color" id="tailmarking2Color" value="#FFFFFF">
@@ -2004,6 +2040,7 @@ color: #e3a6ff;
 	<option value="03">Leather belts</option>
 	<option value="04">Leather bags</option>	
 	<option value="05">Spiked black belts</option>
+	<option value="06">Tail chains</option>
 	</select>
 
 <br />
@@ -2015,6 +2052,7 @@ color: #e3a6ff;
 	<option value="03">Leather belts</option>
 	<option value="04">Leather bags</option>
 	<option value="05">Spiked black belts</option>	
+	<option value="06">Tail chains</option>
 	</select>	
 </div><!-- section5 -->	
 </div><!-- optionscontainer -->
@@ -2027,6 +2065,7 @@ color: #e3a6ff;
 <select id="presetSelect" class="presetmenu">
 <option value="" selected disabled>Choose a Preset Dragon</option>
 <option value="default">Default</option>
+<option value="" disabled>--- General & Mythology ----</option>
 <option value="imperial">Imperial Red-Gold Lung</option>
 <option value="skywyvern">Feathered Quad-Wing</option>
 <option value="quetz">Jungle Amphipthere</option>
@@ -2034,11 +2073,16 @@ color: #e3a6ff;
 <option value="antlerwolf">Forest Wolf-Dragon</option>
 <option value="seasnake">Sea-Snake</option>
 <option value="swampknucker">Swamp Knucker</option>
+<option value="" disabled>--- MonsterBrainSoup OCs ----</option>
 <option value="venomwyvern">Venom the Toxic Wyvern</option>
 <option value="arkus">Arkus the Storm Dragon</option>
-<option value="arashi">Arashi the Wolf-Dragon</option>
-<option value="" disabled>--- Offbrand Fan Dragons ----</option>
-<option value="haku">Haku</option>
+<option value="arashi">Arashi the Punk Wolf-Dragon</option>
+<option value="kamari">Kamari the Pirate Beach Dragon</option>
+<option value="windshard">Windshard the Moon Dragon</option>
+<option value="gauge">Gauge the Mad Scientist</option>
+<option value="blaze">Blaze the Wingless</option>
+<option value="" disabled>--- Offbrand Fan-Dragons ----</option>
+<option value="haku">Haku</option> 
 <option value="sisu">Sisu</option>
 <option value="nightfury">Night Fury</option>
 <option value="lightfury">Light Fury</option>

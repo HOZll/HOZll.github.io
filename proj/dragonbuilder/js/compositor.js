@@ -59,39 +59,7 @@ DragonBuilder.recolorImageAsync = async function (img, color) {
 };
 
 
-// MERGE LAYERS FUNCTION - old
-// DragonBuilder.mergeLayers = function () {
-//   const finalCtx = DragonBuilder.ctx.final;
-//   const finalCanvas = DragonBuilder.canvases.final;
-//   const hideFrontWing = document.getElementById("hideFrontWing")?.checked;
-
-//   finalCtx.clearRect(0, 0, finalCanvas.width, finalCanvas.height);
-
-//   const registry = DragonBuilder.layerRegistry;
-
-//   DragonBuilder.zOrder.forEach(zLevel => {
-
-//     if (zLevel === "frontWing" && hideFrontWing) return;
-
-//     const layers = Object.entries(registry)
-//       .filter(([_, layer]) => layer.z === zLevel)
-//       .sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0));
-
-//     for (const [name] of layers) {
-//       const canvas = DragonBuilder.canvases[name];
-//       if (!canvas || !canvas._hasContent) continue;
-
-//       finalCtx.drawImage(canvas, 0, 0);
-//     }
-//   });
-//   if (!DragonBuilder._lastExport || Date.now() - DragonBuilder._lastExport > 150) {
-//     const imgEl = document.getElementById("finalImage");
-//     if (imgEl) imgEl.src = finalCanvas.toDataURL();
-//     DragonBuilder._lastExport = Date.now();
-//   }
-// };
-
-// MERGE LAYERS FUNCTION - new testing
+// MERGE LAYERS FUNCTION
 DragonBuilder.mergeLayers = function () {
   const finalCtx = DragonBuilder.ctx.final;
   const finalCanvas = DragonBuilder.canvases.final;
@@ -146,6 +114,8 @@ DragonBuilder.hideLoadingScreen = function () {
   }, 200);
 };
 
+
+
 // Redraw from Inputs
 
 DragonBuilder.redrawFromInputs = async function (inputNames) {
@@ -190,6 +160,7 @@ DragonBuilder.redrawFromInputs = async function (inputNames) {
   DragonBuilder.mergeLayers();
   DragonBuilder.hideLoadingScreen();
 };
+
 
 // IMAGE LOADER
 

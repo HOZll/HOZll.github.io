@@ -51,7 +51,7 @@ DragonBuilder.colorGroups = {
     "taildecColor2",
     "tailmarkingColor",
     "wingmarkingdorsalColor",
-    "neckaddColor2"
+    "neckaddcolor2"
   ],
   accent3: [
     "fleshColor",
@@ -59,7 +59,7 @@ DragonBuilder.colorGroups = {
     "forelegmarkingColor",
     "headtopColor",
     "maneColor",
-    "neckaddColor",
+    "neckaddcolor",
     "marking3Color",
     "spinedecColor3",
     "tailmarking2Color",
@@ -324,10 +324,10 @@ DragonBuilder.randomConfigs = {
       'wingmarkingventralStyle',
       'wingmarkingventralStyle2',
       'wingStyle',
-      "neckaddStyle",
-      "neckaddColor",
-      "neckaddColor2",
-      "neckaddStyle2",
+      "neckaddstyle",
+      "neckaddcolor",
+      "neckaddcolor2",
+      "neckaddstyle2",
     ]
   },
 
@@ -377,16 +377,73 @@ DragonBuilder.randomConfigs = {
       'wingmarkingventralStyle',
       'wingmarkingventralStyle2',
       'wingStyle',
-      "neckaddStyle",
-      "neckaddColor",
-      "neckaddColor2",
-      "neckaddStyle2",
+      "neckaddstyle",
+      "neckaddcolor",
+      "neckaddcolor2",
+      "neckaddstyle2",
     ]
   },
 
   colors: {
     usePalette: true
   },
+
+
+  traitscolors: {
+    selectInputs: [
+      'baseTexture',
+      'bellyStyle',
+      'breathStyle',
+      'browPosition',
+      'browStyle',
+      'earStyle',
+      'eyeMarkingStyle',
+      'eyeStyle',
+      'fangStyle',
+      'forelegdecStyle',
+      'forelegdecStyle2',
+      'forelegmarkingStyle2',
+      'forelegmarkingStyle',
+      'forelegStyleSelect',
+      'headtopStyle',
+      'hindlegdecStyle',
+      'hindlegdecStyle2',
+      'hindlegmarkingStyle2',
+      'hindlegmarkingStyle',
+      'hindlegStyleSelect',
+      'hornStyle',
+      'jawdecStyle',
+      'jawdecStyle2',
+      'maneStyle',
+      'marking1Style',
+      'marking2Style',
+      'marking3Style',
+      'mouthStyle',
+      'snoutmarkingStyle',
+      'snoutStyle',
+      'snoutAddStyle',
+      'spinedecStyle',
+      'spinedecStyle2',
+      'spinedecStyle3',
+      'taildecStyle',
+      'taildecStyle2',
+      'tailmarking2Style',
+      'tailmarkingStyle',
+      'whiskerStyle',
+      'wingmarkingdorsalStyle',
+      'wingmarkingdorsalStyle2',
+      'wingmarkingventralStyle',
+      'wingmarkingventralStyle2',
+      'wingStyle',
+      "neckaddstyle",
+      "neckaddcolor",
+      "neckaddcolor2",
+      "neckaddstyle2",
+    ],
+    usePalette: true
+  },
+
+
 
   markings: {
     selectInputs: [
@@ -404,27 +461,27 @@ DragonBuilder.randomConfigs = {
       "hindlegmarkingStyle2",
       "tailmarkingStyle",
       "tailmarking2Style"
-    ],
-    usePalette: true,
-    colorInputs: [
-      "marking1Color",
-      "marking2Color",
-      "marking3Color",
-      "wingmarkingdorsalColor",
-      "wingmarkingdorsalColor2",
-      "wingmarkingventralColor",
-      "wingmarkingventralColor2",
-      "snoutmarkingColor",
-      "eyeMarkingColor",
-      "eyeMarkingColor2",
-      "forelegmarkingColor",
-      "forelegmarkingColor2",
-      "hindlegmarkingColor",
-      "hindlegmarkingColor2",
-      "snoutmarkingColor",
-      "tailmarkingColor",
-      "tailmarking2Color"
     ]
+    // usePalette: true,
+    // colorInputs: [
+    //   "marking1Color",
+    //   "marking2Color",
+    //   "marking3Color",
+    //   "wingmarkingdorsalColor",
+    //   "wingmarkingdorsalColor2",
+    //   "wingmarkingventralColor",
+    //   "wingmarkingventralColor2",
+    //   "snoutmarkingColor",
+    //   "eyeMarkingColor",
+    //   "eyeMarkingColor2",
+    //   "forelegmarkingColor",
+    //   "forelegmarkingColor2",
+    //   "hindlegmarkingColor",
+    //   "hindlegmarkingColor2",
+    //   "snoutmarkingColor",
+    //   "tailmarkingColor",
+    //   "tailmarking2Color"
+    // ]
   },
 
   accessories: {

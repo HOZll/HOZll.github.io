@@ -87,7 +87,7 @@
   "marking3Style": "none",
   "mouthStyle": "04",
   "neckacc": "03",
-  "neckacc2": "none",
+  "neckacc2": "15",
   "neckaddstyle": "none",
   "neckaddcolor": "#6abefd",
   "neckaddcolorHex": "#6ABEFD",
@@ -114,7 +114,7 @@
   "spinedecColor3Hex": "#6ABEFD",
   "spinedecStyle3": "none",
   "tailacc": "05",
-  "tailacc2": "none",
+  "tailacc2": "06",
   "taildecColor": "#89c0e9",
   "taildecColor2": "#fdcd73",
   "taildecColorHex": "#89C0E9",
@@ -148,5 +148,6 @@
   "wingmarkingventralStyle2": "none",
   "wingStyle": "none",
   "wingacc": "none",
-  "wingacc2": "none"
+  "wingacc2": "none",
+  "dragonname": "Arashi"
 }

@@ -953,20 +953,24 @@ DragonBuilder.downloadImage = function () {
 
 // EXPORT DRAGON SETTINGS TO JSON FILE
 DragonBuilder.exportJSON = function () {
-  const state = DragonBuilder.captureState();
-  const inputElement = document.getElementById("dragonname");
-  let rawName = inputElement ? inputElement.value.trim() : "";
-  let cleanName = rawName
-    .replace(/[<>:"\/\\|?*\x00-\x1F]/g, "") // Remove illegal OS & HTML tags
-    .replace(/^\.+|\.+\$/g, "")              // Remove leading/trailing periods
-    .substring(0, 50);                      // Enforce max length constraint
+  const dragonName = DragonBuilder.sanitizeDragonName(
+    document.getElementById("dragonname")?.value
+  );
+
+  const state = {
+    ...DragonBuilder.captureState(),
+    dragonname: dragonName
+  };
+
+  const cleanName = dragonName.replace(/^\.+|\.+$/g, ""); // no leading/trailing periods
   const fileName = cleanName ? `${cleanName}.json` : "dragon_settings.json";
+
   const json = JSON.stringify(state, null, 2);
   const blob = new Blob([json], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = fileName; 
+  a.download = fileName;
   a.click();
   URL.revokeObjectURL(url);
 };
@@ -983,8 +987,15 @@ document
     e.target.value = "";
 });
 
+// IMPORT JSON
 DragonBuilder.importJSON = function (file) {
-  const allowedKeys = new Set(Object.keys(DragonBuilder.inputs));
+  const allowedKeys = new Set([
+    ...Object.keys(DragonBuilder.inputs),
+    "dragonname"
+  ]);
+
+// DragonBuilder.importJSON = function (file) {
+//   const allowedKeys = new Set(Object.keys(DragonBuilder.inputs));
   const MAX_SIZE = 100 * 1024;
   if (file.size > MAX_SIZE) {
     alert("Save file is too large.");
@@ -1039,7 +1050,10 @@ hornAcc: {
       "09": ["none"], // curved-back
       "10": ["none"], // curled ram
       "11": ["none"], // big antlers
-      "12": ["none"] // pseudo-antlers arashi
+      "12": ["none"], // pseudo-antlers arashi
+      "13": ["none"], // 
+      "14": ["none"], // 
+      "15": ["none"] // 
     }
 },
 
@@ -1074,8 +1088,8 @@ forelegdecStyle: {
     dependsOn: "forelegStyleSelect",
     disableIf: (val) => val === "none",
     allowedValues: {
-      "*": ["none","01","02","03","04","05","06"], // default - all foreleg decor options
-      "01": ["none","01","02","03","04","05","06"], // default hand-paw - all foreleg decor options
+      "*": ["none"], // default - all foreleg decor options
+      "01": ["none","01","02","03","04","05","06","07"], // default hand-paw - all foreleg decor options
       "02": ["none"], // bat wing-walker - no foreleg decor options
       "03": ["none"], // flipperfin - no foreleg decor options
       "04": ["none"], // feather wing-walker - no foreleg decor options
@@ -1091,8 +1105,8 @@ forelegdecStyle: {
     dependsOn: "forelegStyleSelect",
     disableIf: (val) => val === "none",
     allowedValues: {
-      "*": ["none","01","02","03","04","05","06"], // default - all foreleg decor options
-      "01": ["none","01","02","03","04","05","06"], // default hand-paw - all foreleg decor options
+      "*": ["none"], // default - all foreleg decor options
+      "01": ["none","01","02","03","04","05","06","07"], // default hand-paw - all foreleg decor options
       "02": ["none"], // bat wing-walker - no foreleg decor options
       "03": ["none"], // flipperfin - no foreleg decor options
       "04": ["none"], // feather wing-walker - no foreleg decor options
@@ -1171,7 +1185,7 @@ forelegdecStyle: {
       "04": ["none"], // bat mini 
       "05": ["none"], // feathered mini - none
       "06": ["none"], // doesn't exist
-      "07": ["none"], //  doesn't exist
+      "07": ["none"], // doesn't exist
       "08": ["none"], // doesn't exist
       "09": ["none"], // doesn't exist
       "10": ["none"], // dragonfly - none
@@ -1196,7 +1210,7 @@ forelegdecStyle: {
       "04": ["none"], // bat mini 
       "05": ["none"], // feathered mini - none
       "06": ["none"], // doesn't exist
-      "07": ["none"], //  doesn't exist
+      "07": ["none"], // doesn't exist
       "08": ["none"], // doesn't exist
       "09": ["none"], // doesn't exist
       "10": ["none"], // dragonfly - none
@@ -1216,10 +1230,10 @@ forelegdecStyle: {
       allowedValues: {
       "*": ["none"], // default
       "none": ["none","01"], // default 'short' snout
-      "01": ["none","01"], // canine
-      "02": ["none","01"], // slim dino
-      "03": ["none","01"], // equine
-      "04": ["none","01"], // short beak
+      "01": ["none","02"], // canine
+      "02": ["none"], // slim dino
+      "03": ["none"], // equine
+      "04": ["none"], // short beak
       "05": ["none"], // upturned/spyro
       "06": ["none"], // shark
       "07": ["none"], // panther
@@ -1233,7 +1247,7 @@ forelegdecStyle: {
       "15": ["none"], // bulky
       "16": ["none"], // fluted
       "17": ["none"], // kitty
-      "18": ["none","02"], // noble
+      "18": ["none","01"], // noble
       "19": ["none"], // axenose
       "20": ["none"], // hornbeak
       "21": ["none"], // croc
@@ -1314,8 +1328,8 @@ hindlegdecStyle: {
     dependsOn: "hindlegStyleSelect",
     disableIf: (val) => val === "none",
     allowedValues: {
-      "*": ["none","01","02","03","04","05","06","07","08","09","10","99"], // default
-      "01": ["none","01","02","03","04","05","06","07","08","99"], // default toe-paw
+      "*": ["none"], // default
+      "01": ["none","01","02","03","04","05","06","07","08","09","10","99"], // default foot-paw
       "02": ["none"], // three-toed claws, none
       "03": ["none","99"], // flipperfin
       "04": ["none"], // stompy squamate, none
@@ -1330,8 +1344,8 @@ hindlegdecStyle: {
     dependsOn: "hindlegStyleSelect",
     disableIf: (val) => val === "none",
     allowedValues: {
-      "*": ["none","01","02","03","04","05","06","07","08","09","10","99"], // default
-      "01": ["none","01","02","03","04","05","06","07","08","99"], // default 
+      "*": ["none"], // default
+      "01": ["none","01","02","03","04","05","06","07","08","09","10","99"], // default foot-paw
       "02": ["none"], // three-toed claws, none
       "03": ["none","99"], // flipperfin
       "04": ["none"], // stompy squamate, none
@@ -1524,42 +1538,3 @@ DragonBuilder.applyInputRules = function () {
     });
 }
 
-// NEW APPLY STATE FUNCTION
-
-DragonBuilder.applyState = async function (state) {
-  const inputs = DragonBuilder.inputs;
-  const changedInputs = [];
-
-  for (const [key, value] of Object.entries(state)) {
-
-    const input = inputs[key];
-    if (!input) {
-      console.warn("Unknown state key:", key);
-      continue;
-    }
-
-    let changed = false;
-
-    if (input.type === "checkbox") {
-      if (input.checked !== value) {
-        input.checked = value;
-        changed = true;
-      }
-    } else {
-      if (input.value !== value) {
-        input.value = value;
-        changed = true;
-      }
-    }
-
-    if (changed) {
-      changedInputs.push(key);
-
-      if (DragonBuilder.applyInputRules) {
-        DragonBuilder.applyInputRules(key);
-      }
-    }
-  }
-
-  await DragonBuilder.redrawFromInputs(changedInputs);
-};
