@@ -601,6 +601,15 @@
     window.addEventListener('local-lang-change', apply);
   }
 
+  function setupHideFrontWing() {
+    const checkbox = document.getElementById('hideFrontWing');
+    if (!checkbox || checkbox.dataset.localWired) return;
+    checkbox.dataset.localWired = '1';
+    checkbox.addEventListener('change', () => {
+      try { window.DragonBuilder?.mergeLayers?.(); } catch { /* ignore */ }
+    });
+  }
+
   function enhanceSelect(select) {
     if (select.dataset.localEnhanced || select.id === 'localLangSelect') return;
     select.dataset.localEnhanced = '1';
@@ -634,6 +643,10 @@
       trigger.classList.toggle('is-disabled', select.disabled);
       const en = isTranslated(option) ? originalEnglish(option) : '';
       trigger.title = en;
+      // Mirror source visibility: the upstream markup hides some slots with
+      // inline display:none (e.g. wingacc2); never surface them via the wrapper.
+      const hidden = select.style.display === 'none' || getComputedStyle(select).display === 'none';
+      wrap.style.display = hidden ? 'none' : '';
     }
 
     function closePopup() {
@@ -816,6 +829,7 @@
     setupBackgroundPanel();
     installDownloadWithBackground();
     setupDragonName();
+    setupHideFrontWing();
   });
 
   window.addEventListener('local-lang-change', () => {

@@ -436,6 +436,7 @@ html[data-theme="dark"] #tabmenu .tabsection.active img {
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
 }
 
 .local-select-popup::-webkit-scrollbar { width: 8px; }
